@@ -1,0 +1,49 @@
+# Roadmap
+
+## Iteration 1: Foundation
+
+Create the runnable repository foundation: docs, Next.js app, FastAPI API, Celery worker, PostgreSQL, Redis, migrations, tests, CI, Docker Compose, smoke checks, and safe operational defaults.
+
+## Iteration 2: Identity, roles, profiles, categories, and requirement schemas
+
+Introduce accounts, role assignment, profile placeholders, initial category records, and versioned requirement definitions.
+
+## Iteration 3: Universal Want Engine and create Want flow
+
+Implement universal Wants, structured requirements, draft/publish states, and a create flow.
+
+## Iteration 4: Discovery, Want pages, follows, saves, and activity
+
+Build public/private Want pages, discovery, following, saving, and activity feeds. This is the target point for invite-only alpha.
+
+## Iteration 5: Finders, Hunts, Match submissions, and deterministic comparison
+
+Activate human Finder workflows, Hunt participation, Match submission, evidence, duplicate handling, and requirement evaluation.
+
+## Iteration 6: Providers, Offers, subscriptions, lead unlock architecture, and early monetization
+
+Introduce Provider profiles, Offers, paid access concepts, and first revenue experiments.
+
+## Iteration 7: I Want This Too, derived Wants, demand clusters, and buying groups
+
+Support demand aggregation and compatible Want clusters.
+
+## Iteration 8: Bounties, ledger, payouts architecture, reputation, outcomes, and leaderboards
+
+Add ledger architecture, bounty flows, contextual reputation events, outcome records, and ranking foundations.
+
+## Iteration 9: Featured Wants, Priority Hunts, Promoted Offers, Finder Pro, referrals, and sponsored Hunts
+
+Expand monetization while preserving organic evaluation and reputation integrity.
+
+## Iteration 10: Messaging, notifications, moderation, disputes, verification, admin, and economics dashboard
+
+Build operational systems required for a real marketplace.
+
+## Iteration 11: Production hardening and controlled public beta
+
+Security review, performance, backups, restore testing, observability, analytics, accessibility, SEO, and beta operations.
+
+## Iteration 12 and later
+
+Category expansion, data partnerships, enterprise products, demand intelligence, and profit-justified AI features.

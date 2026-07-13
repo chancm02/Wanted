@@ -1,0 +1,1 @@
+"""Wants domain boundary."""

@@ -1,0 +1,41 @@
+# Economics
+
+Wanted must monetize early without requiring AI operating costs or massive consumer scale.
+
+## Launch revenue streams
+
+- Provider subscriptions.
+- Featured Wants.
+- Priority Hunts.
+- Promoted Offers.
+- Finder Pro.
+- Verified Provider features where legally appropriate.
+- Bounty platform fees.
+- Lead unlocks.
+- Sponsored Hunts.
+- Qualified leads.
+
+## Later revenue streams
+
+- Transaction fees.
+- Referrals.
+- Financing, insurance, inspection, and logistics partnerships.
+- Demand intelligence.
+- Enterprise and API products.
+- Group buying.
+- AI Agent marketplace.
+- AI-powered premium tools.
+
+## Cost attribution
+
+The Economics Engine should eventually attribute:
+
+- Revenue by product line and participant type.
+- Variable costs such as payment processing, refunds, verification, messaging, email, storage, search/data APIs, and future AI costs.
+- Fixed costs such as hosting, database, Redis, monitoring, SaaS tools, and legal allocations.
+
+## Operating principle
+
+Trailing 30-day gross profit should cover at least 125% of expected next-month operating costs before materially increasing spending.
+
+This rule is intentionally preserved as a product and engineering constraint.

@@ -1,0 +1,130 @@
+# Wanted
+
+Wanted is a category-agnostic, human-powered demand network and reverse marketplace. People post what they want; human Finders and Providers compete to make it happen.
+
+This repository is Iteration 1: a production-oriented foundation only. It deliberately avoids real authentication, payments, AI runtime behavior, and speculative marketplace tables.
+
+## Prerequisites
+
+- Windows 11 or Windows 10 with PowerShell.
+- Docker Desktop with the Linux engine enabled.
+- Node.js 24 and npm 11.
+- Python 3.13.
+- Git.
+
+## Setup on Windows
+
+From PowerShell in the repository root:
+
+```powershell
+Copy-Item .env.example .env
+py -3.13 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install -e ".[dev]"
+npm install --prefix apps/web
+```
+
+## Start the application
+
+Make sure Docker Desktop is running, then:
+
+```powershell
+docker compose --env-file .env up --build
+```
+
+The services are:
+
+- Web app: http://localhost:3000
+- System status: http://localhost:3000/status
+- API health: http://localhost:8000/health
+- API readiness: http://localhost:8000/ready
+- API docs: http://localhost:8000/docs
+
+## Stop the application
+
+```powershell
+docker compose down
+```
+
+To remove local PostgreSQL and Redis volumes:
+
+```powershell
+docker compose down --volumes
+```
+
+## Rebuild
+
+```powershell
+docker compose build --no-cache
+docker compose --env-file .env up
+```
+
+## Run migrations
+
+With the Python virtual environment activated and PostgreSQL running:
+
+```powershell
+alembic upgrade head
+```
+
+To inspect the current migration state:
+
+```powershell
+alembic current
+```
+
+## Run tests and checks
+
+Backend:
+
+```powershell
+python -m ruff check src tests
+python -m ruff format --check src tests
+python -m mypy src
+python -m pytest tests/backend tests/worker
+```
+
+Frontend:
+
+```powershell
+npm --prefix apps/web run lint
+npm --prefix apps/web run format:check
+npm --prefix apps/web run typecheck
+npm --prefix apps/web run test
+npm --prefix apps/web run build
+```
+
+Smoke test after Compose is running:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts/smoke.ps1
+```
+
+## Inspect logs
+
+```powershell
+docker compose logs -f api
+docker compose logs -f worker
+docker compose logs -f web
+docker compose logs -f postgres
+docker compose logs -f redis
+```
+
+## Common troubleshooting
+
+- If `docker version` cannot connect to the daemon, start Docker Desktop and confirm the Linux engine is running.
+- If ports 3000, 8000, 5432, or 6379 are already used, stop the conflicting process or change the Compose port mapping.
+- If API readiness fails, check PostgreSQL and Redis health with `docker compose ps`.
+- If frontend status shows the API unavailable, verify `NEXT_PUBLIC_API_BASE_URL` in `.env`.
+- If Python package installation fails, confirm `py -3.13 --version` works.
+
+## Repository map
+
+- `apps/web`: Next.js frontend.
+- `apps/api`: API Docker entrypoint.
+- `apps/worker`: worker Docker entrypoint.
+- `src/wanted`: FastAPI, Celery, shared backend foundation, and domain boundaries.
+- `migrations`: Alembic migrations.
+- `docs`: product, architecture, security, testing, deployment, economics, and ADRs.
+- `scripts`: local automation, including smoke checks.

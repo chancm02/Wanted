@@ -1,0 +1,14 @@
+.git
+.venv
+apps/web/.next
+apps/web/node_modules
+apps/web/coverage
+apps/web/out
+node_modules
+.pytest_cache
+.mypy_cache
+.ruff_cache
+__pycache__
+.env
+.env.*
+!.env.example

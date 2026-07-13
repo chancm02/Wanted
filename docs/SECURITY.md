@@ -1,0 +1,30 @@
+# Security
+
+Iteration 1 establishes security defaults and documentation. It does not claim any compliance certification.
+
+## Current controls
+
+- `.env` and `.env.*` are ignored, except `.env.example`.
+- `.env.example` contains placeholders only.
+- GitHub Actions includes a gitleaks secret scan.
+- API middleware emits request IDs.
+- API middleware applies baseline security headers.
+- CORS and trusted hosts are environment-configured.
+- Centralized exception handling prevents accidental stack traces in API responses.
+- Audit and outbox foundation tables preserve future auditability.
+
+## Future controls
+
+- Production authentication and session management.
+- Password hashing or external identity provider integration.
+- Role-based and object-level authorization.
+- Rate limiting implementation.
+- File upload scanning and S3-compatible storage controls.
+- Data export and account deletion flows.
+- Backup and restore testing.
+- Dependency scanning policy and vulnerability triage.
+- Moderation, reports, appeals, and dispute workflows.
+
+## Secrets
+
+Never commit real tokens, API keys, certificates, private keys, passwords, or production URLs containing credentials. Rotate any secret that is accidentally committed.

@@ -1,0 +1,39 @@
+import { Activity, Compass, Home, LayoutDashboard } from "lucide-react";
+import Link from "next/link";
+
+const navItems = [
+  { href: "/", label: "Home", icon: Home },
+  { href: "/app", label: "App", icon: LayoutDashboard },
+  { href: "/status", label: "Status", icon: Activity },
+  { href: "/app", label: "Discover", icon: Compass }
+];
+
+export function SiteNav() {
+  return (
+    <header className="border-b border-line bg-paper/95 backdrop-blur">
+      <nav
+        aria-label="Primary navigation"
+        className="mx-auto flex min-h-[72px] max-w-7xl flex-wrap items-center justify-between gap-3 px-5 py-3 sm:px-8 lg:px-10"
+      >
+        <Link href="/" className="text-lg font-semibold text-ink">
+          Wanted
+        </Link>
+        <div className="flex flex-wrap items-center gap-1">
+          {navItems.map((item) => {
+            const Icon = item.icon;
+            return (
+              <Link
+                key={`${item.href}-${item.label}`}
+                href={item.href}
+                className="inline-flex min-h-10 items-center gap-2 rounded-md px-3 py-2 text-sm font-medium text-neutral-700 transition hover:bg-white hover:text-ink"
+              >
+                <Icon aria-hidden="true" size={17} />
+                {item.label}
+              </Link>
+            );
+          })}
+        </div>
+      </nav>
+    </header>
+  );
+}

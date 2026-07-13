@@ -1,0 +1,1 @@
+"""Monetization domain boundary."""

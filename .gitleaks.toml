@@ -1,0 +1,9 @@
+title = "Wanted secret scanning"
+
+[allowlist]
+description = "Allow local development placeholders only."
+regexes = [
+  '''wanted_dev_password''',
+  '''localhost:8000''',
+  '''localhost:3000'''
+]

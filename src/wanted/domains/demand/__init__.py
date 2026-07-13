@@ -1,0 +1,1 @@
+"""Demand aggregation domain boundary."""

@@ -1,0 +1,31 @@
+# Domain Boundaries
+
+The backend uses explicit module boundaries so future iterations can add behavior incrementally without turning the codebase into one large routes folder.
+
+## Current Iteration 1 boundaries
+
+- `identity`: accounts, roles, sessions, verification, and profile identity.
+- `categories`: category families, category metadata, and category governance.
+- `requirements`: requirement definitions, Want requirements, schema versions, and deterministic evaluation.
+- `wants`: universal Want lifecycle and visibility.
+- `hunts`: Hunt participation, coverage, activity, and deadlines.
+- `finders`: Finder onboarding, interests, submissions, earnings, and reputation surfaces.
+- `providers`: business profiles, service areas, entitlements, and reputation.
+- `matches`: human-submitted candidate results, evidence, duplicate handling, and seeker decisions.
+- `offers`: provider commitments, terms, negotiation, promotions, and decisions.
+- `demand`: I Want This Too, derived Wants, demand clusters, and buying groups.
+- `bounties`: bounty rules, holds, releases, refunds, and disputes.
+- `ledger`: append-only accounting records and account balances.
+- `reputation`: contextual immutable reputation events and projections.
+- `outcomes`: fulfillment records and long-term outcome checkpoints.
+- `monetization`: subscriptions, features, promotions, lead unlocks, and sponsored Hunts.
+- `economics`: revenue, costs, margins, runway, and operating thresholds.
+- `notifications`: in-app, email, preferences, and digests.
+- `messaging`: conversations around Wants, Matches, Offers, and moderation.
+- `moderation`: reports, queues, actions, appeals, and audit trails.
+- `search`: PostgreSQL search first, provider abstraction later.
+- `analytics`: product event abstraction and provider routing.
+- `admin`: operational controls and internal tools.
+- `future_agents`: architectural placeholder for later AI Agent participation.
+
+Iteration 1 only creates these boundaries. It does not implement product behavior inside them.
