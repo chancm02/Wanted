@@ -8,6 +8,8 @@ Create the runnable repository foundation: docs, Next.js app, FastAPI API, Celer
 
 Introduce accounts, role assignment, profile placeholders, initial category records, and versioned requirement definitions.
 
+Status: implemented as foundation tables, seed records, read APIs, and frontend foundation visibility.
+
 ## Iteration 3: Universal Want Engine and create Want flow
 
 Implement universal Wants, structured requirements, draft/publish states, and a create flow.

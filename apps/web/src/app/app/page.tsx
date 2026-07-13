@@ -1,7 +1,15 @@
-import { Bell, Compass, MessageSquare, PlusCircle, UserRound } from "lucide-react";
+import { Bell, Boxes, Compass, MessageSquare, PlusCircle, UserRound } from "lucide-react";
+import Link from "next/link";
 import { EmptyState } from "@/components/empty-state";
 
-const panels = [
+type Panel = {
+  title: string;
+  icon: React.ReactNode;
+  description: string;
+  href?: "/app/foundation";
+};
+
+const panels: Panel[] = [
   {
     title: "Discover",
     icon: <Compass aria-hidden="true" size={22} />,
@@ -25,7 +33,13 @@ const panels = [
   {
     title: "Profile",
     icon: <UserRound aria-hidden="true" size={22} />,
-    description: "Identity, role, and profile setup are Iteration 2 responsibilities."
+    description: "Role-specific profile foundations are ready for auth integration."
+  },
+  {
+    title: "Foundation",
+    icon: <Boxes aria-hidden="true" size={22} />,
+    description: "Roles, launch categories, and requirement schema records are available.",
+    href: "/app/foundation"
   }
 ];
 
@@ -44,14 +58,20 @@ export default function AppShellPage() {
         </span>
       </div>
       <section className="grid gap-4 md:grid-cols-2 xl:grid-cols-5">
-        {panels.map((panel) => (
-          <EmptyState
-            key={panel.title}
-            icon={panel.icon}
-            title={panel.title}
-            description={panel.description}
-          />
-        ))}
+        {panels.map((panel) =>
+          panel.href ? (
+            <Link key={panel.title} href={panel.href}>
+              <EmptyState icon={panel.icon} title={panel.title} description={panel.description} />
+            </Link>
+          ) : (
+            <EmptyState
+              key={panel.title}
+              icon={panel.icon}
+              title={panel.title}
+              description={panel.description}
+            />
+          )
+        )}
       </section>
     </div>
   );

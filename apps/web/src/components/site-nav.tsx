@@ -1,9 +1,10 @@
-import { Activity, Compass, Home, LayoutDashboard } from "lucide-react";
+import { Activity, Boxes, Compass, Home, LayoutDashboard } from "lucide-react";
 import Link from "next/link";
 
 const navItems = [
   { href: "/", label: "Home", icon: Home },
   { href: "/app", label: "App", icon: LayoutDashboard },
+  { href: "/app/foundation", label: "Foundation", icon: Boxes },
   { href: "/status", label: "Status", icon: Activity },
   { href: "/app", label: "Discover", icon: Compass }
 ];

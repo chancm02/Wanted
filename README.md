@@ -40,6 +40,7 @@ The services are:
 - API health: http://localhost:8000/health
 - API readiness: http://localhost:8000/ready
 - API docs: http://localhost:8000/docs
+- Iteration 2 foundation: http://localhost:3000/app/foundation
 
 ## Stop the application
 
@@ -128,3 +129,10 @@ docker compose logs -f redis
 - `migrations`: Alembic migrations.
 - `docs`: product, architecture, security, testing, deployment, economics, and ADRs.
 - `scripts`: local automation, including smoke checks.
+
+## Iteration 2 API routes
+
+- `GET /api/v1/identity/roles`
+- `GET /api/v1/categories`
+- `GET /api/v1/categories/{category_slug}/requirement-schema`
+- `GET /api/v1/foundation/iteration-2`

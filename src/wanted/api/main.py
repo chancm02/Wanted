@@ -7,7 +7,7 @@ from fastapi.responses import JSONResponse
 
 from wanted import __version__
 from wanted.api.middleware import RequestIdMiddleware, SecurityHeadersMiddleware
-from wanted.api.routes import health, status
+from wanted.api.routes import categories, foundation, health, identity, status
 from wanted.core.config import Settings, get_settings
 from wanted.core.errors import AppError
 from wanted.core.logging import configure_logging
@@ -39,6 +39,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.add_exception_handler(Exception, unexpected_error_handler)
 
     app.include_router(health.router)
+    app.include_router(identity.router, prefix="/api/v1")
+    app.include_router(categories.router, prefix="/api/v1")
+    app.include_router(foundation.router, prefix="/api/v1")
     app.include_router(status.router, prefix="/api/v1")
 
     return app

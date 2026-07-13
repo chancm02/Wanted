@@ -17,7 +17,8 @@ type ReadyResponse = {
   checks?: Record<string, { status?: string; detail?: string }>;
 };
 
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:8000";
+const API_BASE_URL =
+  process.env.API_BASE_URL ?? process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:8000";
 
 export async function getSystemStatus(): Promise<SystemStatus> {
   try {

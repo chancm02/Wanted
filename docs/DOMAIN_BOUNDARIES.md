@@ -28,4 +28,4 @@ The backend uses explicit module boundaries so future iterations can add behavio
 - `admin`: operational controls and internal tools.
 - `future_agents`: architectural placeholder for later AI Agent participation.
 
-Iteration 1 only creates these boundaries. It does not implement product behavior inside them.
+Iteration 2 activates the identity, categories, and requirements boundaries with database-backed foundations only. It does not implement real authentication, Want creation, matching, offers, payments, moderation workflows, or AI runtime behavior.

@@ -27,7 +27,24 @@ Iteration 1 creates infrastructure tables only:
 - `audit_events` for immutable operational and security audit records.
 - `outbox_events` for reliable future event publication and idempotent side effects.
 
-No Want, Match, Offer, Provider, Finder, Bounty, or Reputation product tables are created in Iteration 1.
+Iteration 2 adds early domain foundation tables:
+
+- `accounts`.
+- `participant_roles`.
+- `account_roles`.
+- `participant_profiles`.
+- `categories`.
+- `requirement_schemas`.
+- `requirement_definitions`.
+
+No Want, Match, Offer, Bounty, Ledger, Reputation, or Outcome product tables are created yet.
+
+## Iteration 2 endpoints
+
+- `GET /api/v1/identity/roles`.
+- `GET /api/v1/categories`.
+- `GET /api/v1/categories/{category_slug}/requirement-schema`.
+- `GET /api/v1/foundation/iteration-2`.
 
 ## Runtime concerns
 

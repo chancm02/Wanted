@@ -12,6 +12,8 @@ Backend validation includes:
 
 Current test coverage includes health, readiness, status, configuration, database connectivity, Redis connectivity, error handling, Celery task registration, and the example worker task.
 
+Iteration 2 adds tests for launch role/category seed scope, identity role APIs, category APIs, requirement schema APIs, and foundation status APIs.
+
 ## Frontend
 
 Frontend validation includes:

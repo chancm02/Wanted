@@ -9,8 +9,11 @@ from sqlalchemy.engine import Connection
 from sqlalchemy.ext.asyncio import async_engine_from_config
 
 from wanted.core.config import get_settings
-from wanted.db.base import Base
 from wanted.db import models  # noqa: F401
+from wanted.db.base import Base
+from wanted.domains.categories import models as category_models  # noqa: F401
+from wanted.domains.identity import models as identity_models  # noqa: F401
+from wanted.domains.requirements import models as requirement_models  # noqa: F401
 
 config = context.config
 
