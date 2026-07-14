@@ -17,6 +17,7 @@ from wanted.domains.bounties import models as bounty_models  # noqa: F401
 from wanted.domains.categories import models as category_models  # noqa: F401
 from wanted.domains.demand import models as demand_models  # noqa: F401
 from wanted.domains.economics import models as economics_models  # noqa: F401
+from wanted.domains.expansion import models as expansion_models  # noqa: F401
 from wanted.domains.hunts import models as hunt_models  # noqa: F401
 from wanted.domains.identity import models as identity_models  # noqa: F401
 from wanted.domains.ledger import models as ledger_models  # noqa: F401

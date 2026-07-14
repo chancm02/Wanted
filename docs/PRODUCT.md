@@ -18,7 +18,7 @@ Wanted is not a listings marketplace, a search engine, an AI shopping assistant,
 
 ## Launch strategy
 
-Wanted launches as a human-powered network. Iteration 1 includes no OpenAI dependency, AI API calls, LLM-based matching, autonomous agents, or continuous AI search costs. Future AI Agents are an architectural participant type only until a later iteration can prove measurable revenue contribution or cost savings.
+Wanted launches as a human-powered network. Iteration 1 includes no OpenAI dependency, AI API calls, LLM-based matching, autonomous agents, or continuous AI search costs. Iteration 12+ can record profit-justified AI evaluations, but Future AI Agents remain an architectural participant type only until a later iteration proves measurable revenue contribution or cost savings and explicitly enables runtime behavior.
 
 ## Participants
 

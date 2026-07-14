@@ -8,6 +8,7 @@ import {
   Home,
   LayoutDashboard,
   Megaphone,
+  Network,
   PlusCircle,
   Rocket,
   ShieldCheck,
@@ -26,6 +27,7 @@ const navItems = [
   { href: "/app/monetization", label: "Growth", icon: Megaphone },
   { href: "/app/operations", label: "Operations", icon: ShieldCheck },
   { href: "/app/production", label: "Beta", icon: Rocket },
+  { href: "/app/expansion", label: "Expansion", icon: Network },
   { href: "/app/foundation", label: "Foundation", icon: Boxes },
   { href: "/status", label: "Status", icon: Activity },
   { href: "/app/discover", label: "Discover", icon: Compass }

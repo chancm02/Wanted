@@ -14,6 +14,7 @@ Iteration 1 establishes security defaults and documentation. It does not claim a
 - Audit and outbox foundation tables preserve future auditability.
 - Iteration 10 adds durable moderation reports, moderation actions, trust disputes, verification checks, and admin action records for operational auditability.
 - Iteration 11 adds operational readiness checks, backup/restore drill records, observability signals, and controlled beta invite/access records.
+- Iteration 12+ adds data partner privacy review statuses and AI profitability guardrails that keep runtime AI disabled until reviewed.
 
 ## Future controls
 

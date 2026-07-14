@@ -10,6 +10,7 @@ from wanted.api.middleware import RequestIdMiddleware, SecurityHeadersMiddleware
 from wanted.api.routes import (
     categories,
     demand,
+    expansion,
     foundation,
     health,
     hunts,
@@ -59,6 +60,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(hunts.router, prefix="/api/v1")
     app.include_router(providers.router, prefix="/api/v1")
     app.include_router(demand.router, prefix="/api/v1")
+    app.include_router(expansion.router, prefix="/api/v1")
     app.include_router(rewards.router, prefix="/api/v1")
     app.include_router(monetization.router, prefix="/api/v1")
     app.include_router(operations.router, prefix="/api/v1")

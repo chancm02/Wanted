@@ -13,6 +13,7 @@ const routes = [
   "/app/monetization",
   "/app/operations",
   "/app/production",
+  "/app/expansion",
   "/app/foundation"
 ];
 

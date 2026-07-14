@@ -4,7 +4,7 @@ Wanted is a modular monolith with a Next.js frontend, FastAPI backend, Celery wo
 
 ## System shape
 
-- `apps/web`: Next.js app, TypeScript, Tailwind CSS, accessible UI primitives, status page, app shell, create Want flow, discovery, Want pages, Finder Hunt workspace, Provider workspace, Demand workspace, Rewards workspace, Growth monetization workspace, Operations workspace, and Production Readiness workspace.
+- `apps/web`: Next.js app, TypeScript, Tailwind CSS, accessible UI primitives, status page, app shell, create Want flow, discovery, Want pages, Finder Hunt workspace, Provider workspace, Demand workspace, Rewards workspace, Growth monetization workspace, Operations workspace, Production Readiness workspace, and Expansion Intelligence workspace.
 - `src/wanted/api`: FastAPI application factory, middleware, error handlers, and versioned routes.
 - `src/wanted/workers`: Celery app and safe example task.
 - `src/wanted/core`: configuration, logging, identifiers, UTC time, money, pagination, and errors.
@@ -126,6 +126,17 @@ Iteration 11 adds production hardening and beta tables:
 
 These records are provider-neutral. They preserve readiness evidence before adding external analytics, error monitoring, uptime, backup, or beta-access vendors.
 
+Iteration 12+ adds expansion intelligence tables:
+
+- `category_expansion_proposals`.
+- `data_partners`.
+- `data_import_batches`.
+- `enterprise_accounts`.
+- `demand_intelligence_snapshots`.
+- `ai_profitability_evaluations`.
+
+Expansion records keep category expansion, partner data intake, enterprise packaging, demand intelligence, and AI planning auditable before real partner feeds, enterprise billing, or AI runtime are integrated.
+
 ## Iteration 2 endpoints
 
 - `GET /api/v1/identity/roles`.
@@ -223,6 +234,16 @@ These records are provider-neutral. They preserve readiness evidence before addi
 - `POST /api/v1/production/performance/budgets`.
 - `POST /api/v1/production/readiness-checks`.
 
+## Iteration 12+ endpoints
+
+- `GET /api/v1/expansion/dashboard`.
+- `POST /api/v1/expansion/categories/proposals`.
+- `POST /api/v1/expansion/data-partners`.
+- `POST /api/v1/expansion/data-partners/{partner_id}/imports`.
+- `POST /api/v1/expansion/enterprise/accounts`.
+- `POST /api/v1/expansion/demand-intelligence/snapshots`.
+- `POST /api/v1/expansion/ai/evaluations`.
+
 ## Runtime concerns
 
 - Request IDs are attached to every API response and log context.
@@ -235,4 +256,4 @@ These records are provider-neutral. They preserve readiness evidence before addi
 
 ## Future extension
 
-The codebase intentionally leaves room for AI Agents, search provider swaps, payment providers, analytics providers, file storage providers, and email providers through adapter boundaries. None of those integrations are active in Iteration 1.
+The codebase intentionally leaves room for AI Agents, search provider swaps, payment providers, analytics providers, file storage providers, and email providers through adapter boundaries. Iteration 12+ adds AI profitability evaluation records only; no runtime AI, external model provider, autonomous outreach, or agent execution is active.

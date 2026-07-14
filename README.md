@@ -2,7 +2,7 @@
 
 Wanted is a category-agnostic, human-powered demand network and reverse marketplace. People post what they want; human Finders and Providers compete to make it happen.
 
-This repository currently includes Iterations 1-11: a production-oriented foundation, identity/category/schema foundations, the first universal Want creation flow, the invite-only-alpha discovery surface, the first human Finder/Hunt/Match workflow, Provider Offers with early monetization architecture, demand aggregation with I Want This Too, derived Wants, and buying groups, bounty/ledger/reputation/outcome foundations, featured Wants, priority/sponsored Hunts, promoted Offers, Finder Pro, referrals, operations for messaging/moderation/verification/admin/economics, and production-readiness records for analytics, observability, performance budgets, backup/restore drills, SEO/accessibility hardening, and controlled beta access. It deliberately avoids real authentication, real payment processing, AI runtime behavior, SMS, and external messaging/email providers.
+This repository currently includes Iterations 1-12+: a production-oriented foundation, identity/category/schema foundations, the first universal Want creation flow, the invite-only-alpha discovery surface, the first human Finder/Hunt/Match workflow, Provider Offers with early monetization architecture, demand aggregation with I Want This Too, derived Wants, and buying groups, bounty/ledger/reputation/outcome foundations, featured Wants, priority/sponsored Hunts, promoted Offers, Finder Pro, referrals, operations for messaging/moderation/verification/admin/economics, production-readiness records for analytics, observability, performance budgets, backup/restore drills, SEO/accessibility hardening, controlled beta access, and expansion intelligence for category proposals, data partnerships, enterprise accounts, demand signals, and profit-justified AI evaluation records. It deliberately avoids real authentication, real payment processing, AI runtime behavior, SMS, and external messaging/email providers.
 
 ## Prerequisites
 
@@ -50,6 +50,7 @@ The services are:
 - Growth monetization: http://localhost:3000/app/monetization
 - Operations workspace: http://localhost:3000/app/operations
 - Production readiness: http://localhost:3000/app/production
+- Expansion intelligence: http://localhost:3000/app/expansion
 
 ## Stop the application
 
@@ -235,3 +236,13 @@ docker compose logs -f redis
 - `POST /api/v1/production/observability/signals`
 - `POST /api/v1/production/performance/budgets`
 - `POST /api/v1/production/readiness-checks`
+
+## Iteration 12+ API routes
+
+- `GET /api/v1/expansion/dashboard`
+- `POST /api/v1/expansion/categories/proposals`
+- `POST /api/v1/expansion/data-partners`
+- `POST /api/v1/expansion/data-partners/{partner_id}/imports`
+- `POST /api/v1/expansion/enterprise/accounts`
+- `POST /api/v1/expansion/demand-intelligence/snapshots`
+- `POST /api/v1/expansion/ai/evaluations`

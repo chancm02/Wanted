@@ -25,6 +25,7 @@ The backend uses explicit module boundaries so future iterations can add behavio
 - `moderation`: reports, queues, actions, appeals, and audit trails.
 - `search`: PostgreSQL search first, provider abstraction later.
 - `analytics`: product event abstraction and provider routing.
+- `expansion`: category expansion, data partnerships, enterprise products, demand intelligence, and AI profitability evaluation records.
 - `admin`: operational controls and internal tools.
 - `future_agents`: architectural placeholder for later AI Agent participation.
 
@@ -47,3 +48,5 @@ Iteration 9 expands the Monetization boundary with Featured Want, Priority Hunt,
 Iteration 10 activates the Messaging, Notifications, Moderation, Admin, and Economics boundaries with durable conversation/message records, in-app Notification records and preferences, moderation reports/actions, trust disputes, verification checks, admin action records, and economics snapshots. These systems remain provider-neutral: no SMS, email vendor, payment processor, or external compliance service is integrated yet.
 
 Iteration 11 activates the Analytics boundary with provider-neutral product event records and expands Admin operations with controlled beta invites/access events, observability signals, performance budgets, backup/restore drills, and operational readiness checks. These records intentionally precede external analytics, monitoring, backup, and beta-access vendors.
+
+Iteration 12+ activates the Expansion boundary with category proposal records, data partner and import batch records, enterprise account pipeline records, demand intelligence snapshots, and AI profitability evaluations. These records intentionally precede external data feeds, enterprise billing, and runtime AI integrations.

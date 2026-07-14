@@ -6,6 +6,7 @@ import {
   GitBranch,
   Megaphone,
   MessageSquare,
+  Network,
   PlusCircle,
   Rocket,
   ShieldCheck,
@@ -29,7 +30,8 @@ type Panel = {
     | "/app/rewards"
     | "/app/monetization"
     | "/app/operations"
-    | "/app/production";
+    | "/app/production"
+    | "/app/expansion";
 };
 
 const panels: Panel[] = [
@@ -86,6 +88,12 @@ const panels: Panel[] = [
     icon: <Rocket aria-hidden="true" size={22} />,
     description: "Track production readiness, analytics, backup drills, and beta access.",
     href: "/app/production"
+  },
+  {
+    title: "Expansion",
+    icon: <Network aria-hidden="true" size={22} />,
+    description: "Plan categories, data partnerships, enterprise demand, and AI economics.",
+    href: "/app/expansion"
   },
   {
     title: "Messages",

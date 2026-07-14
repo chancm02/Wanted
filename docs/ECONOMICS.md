@@ -23,6 +23,8 @@ Iteration 9 models Featured Want, Priority Hunt, Promoted Offer, Finder Pro, Ref
 
 Iteration 10 adds Economics Snapshot records and an Operations dashboard that combines revenue intent, bounty fee intent, monthly recurring revenue, variable costs, fixed costs, gross profit, gross margin, and operating coverage against the 125% target. These are operating metrics and intent records, not claims of settled cash.
 
+Iteration 12+ adds enterprise account pipeline MRR, demand intelligence revenue estimates, category expansion economics, data partner intake records, and AI profitability evaluations. AI evaluations are planning records only: a use case must clear gross margin and payback thresholds with human-review and runtime-disabled guardrails before it can be considered profit-justified.
+
 ## Later revenue streams
 
 - Transaction fees.

@@ -67,3 +67,5 @@ Status: implemented as provider-neutral analytics events, observability signals,
 ## Iteration 12 and later
 
 Category expansion, data partnerships, enterprise products, demand intelligence, and profit-justified AI features.
+
+Status: implemented as category expansion proposal records, data partner and import batch records, enterprise account pipeline records, demand intelligence snapshots, profit-justified AI evaluation records with runtime disabled guardrails, expansion APIs, and an Expansion Intelligence workspace.
