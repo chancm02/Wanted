@@ -20,6 +20,7 @@ Before production deployment:
 - Add error monitoring through the adapter boundary.
 - Add uptime checks for `/health`, `/ready`, and web routes.
 - Add backup, restore, and incident response runbooks.
+- Record backup/restore drills, performance budgets, observability signals, beta access events, and operational readiness checks before opening public beta traffic.
 
 ## Release command outline
 

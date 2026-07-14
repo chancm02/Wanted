@@ -4,7 +4,7 @@ Wanted is a modular monolith with a Next.js frontend, FastAPI backend, Celery wo
 
 ## System shape
 
-- `apps/web`: Next.js app, TypeScript, Tailwind CSS, accessible UI primitives, status page, app shell, create Want flow, discovery, Want pages, Finder Hunt workspace, Provider workspace, Demand workspace, Rewards workspace, Growth monetization workspace, and Operations workspace.
+- `apps/web`: Next.js app, TypeScript, Tailwind CSS, accessible UI primitives, status page, app shell, create Want flow, discovery, Want pages, Finder Hunt workspace, Provider workspace, Demand workspace, Rewards workspace, Growth monetization workspace, Operations workspace, and Production Readiness workspace.
 - `src/wanted/api`: FastAPI application factory, middleware, error handlers, and versioned routes.
 - `src/wanted/workers`: Celery app and safe example task.
 - `src/wanted/core`: configuration, logging, identifiers, UTC time, money, pagination, and errors.
@@ -114,6 +114,18 @@ Iteration 10 adds operations and trust tables:
 
 Operations records use client references until real authentication lands. Messaging and notification records are internal/in-app only; SMS and external email delivery are not active. Economics snapshots preserve the 125% operating coverage target without claiming collected cash.
 
+Iteration 11 adds production hardening and beta tables:
+
+- `analytics_events`.
+- `beta_invites`.
+- `beta_access_events`.
+- `backup_restore_drills`.
+- `observability_signals`.
+- `performance_budgets`.
+- `operational_readiness_checks`.
+
+These records are provider-neutral. They preserve readiness evidence before adding external analytics, error monitoring, uptime, backup, or beta-access vendors.
+
 ## Iteration 2 endpoints
 
 - `GET /api/v1/identity/roles`.
@@ -199,6 +211,17 @@ Operations records use client references until real authentication lands. Messag
 - `POST /api/v1/operations/verification/checks/{check_id}/review`.
 - `POST /api/v1/operations/admin/actions`.
 - `POST /api/v1/operations/economics/snapshots`.
+
+## Iteration 11 endpoints
+
+- `GET /api/v1/production/readiness`.
+- `POST /api/v1/production/analytics/events`.
+- `POST /api/v1/production/beta/invites`.
+- `POST /api/v1/production/beta/access-events`.
+- `POST /api/v1/production/backup-restore-drills`.
+- `POST /api/v1/production/observability/signals`.
+- `POST /api/v1/production/performance/budgets`.
+- `POST /api/v1/production/readiness-checks`.
 
 ## Runtime concerns
 

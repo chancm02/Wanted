@@ -62,6 +62,8 @@ Status: implemented as conversation and message records, in-app Notification rec
 
 Security review, performance, backups, restore testing, observability, analytics, accessibility, SEO, and beta operations.
 
+Status: implemented as provider-neutral analytics events, observability signals, performance budget records, backup/restore drill records, operational readiness checks, controlled beta invite/access records, production readiness APIs, a Production Readiness workspace, metadata/robots/sitemap hardening, and a keyboard skip link.
+
 ## Iteration 12 and later
 
 Category expansion, data partnerships, enterprise products, demand intelligence, and profit-justified AI features.

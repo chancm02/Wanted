@@ -2,7 +2,7 @@
 
 Wanted is a category-agnostic, human-powered demand network and reverse marketplace. People post what they want; human Finders and Providers compete to make it happen.
 
-This repository currently includes Iterations 1-10: a production-oriented foundation, identity/category/schema foundations, the first universal Want creation flow, the invite-only-alpha discovery surface, the first human Finder/Hunt/Match workflow, Provider Offers with early monetization architecture, demand aggregation with I Want This Too, derived Wants, and buying groups, bounty/ledger/reputation/outcome foundations, featured Wants, priority/sponsored Hunts, promoted Offers, Finder Pro, referrals, and the first operations layer for messaging, notifications, moderation, disputes, verification, admin actions, and economics dashboards. It deliberately avoids real authentication, real payment processing, AI runtime behavior, SMS, and external messaging/email providers.
+This repository currently includes Iterations 1-11: a production-oriented foundation, identity/category/schema foundations, the first universal Want creation flow, the invite-only-alpha discovery surface, the first human Finder/Hunt/Match workflow, Provider Offers with early monetization architecture, demand aggregation with I Want This Too, derived Wants, and buying groups, bounty/ledger/reputation/outcome foundations, featured Wants, priority/sponsored Hunts, promoted Offers, Finder Pro, referrals, operations for messaging/moderation/verification/admin/economics, and production-readiness records for analytics, observability, performance budgets, backup/restore drills, SEO/accessibility hardening, and controlled beta access. It deliberately avoids real authentication, real payment processing, AI runtime behavior, SMS, and external messaging/email providers.
 
 ## Prerequisites
 
@@ -49,6 +49,7 @@ The services are:
 - Rewards workspace: http://localhost:3000/app/rewards
 - Growth monetization: http://localhost:3000/app/monetization
 - Operations workspace: http://localhost:3000/app/operations
+- Production readiness: http://localhost:3000/app/production
 
 ## Stop the application
 
@@ -223,3 +224,14 @@ docker compose logs -f redis
 - `POST /api/v1/operations/verification/checks/{check_id}/review`
 - `POST /api/v1/operations/admin/actions`
 - `POST /api/v1/operations/economics/snapshots`
+
+## Iteration 11 API routes
+
+- `GET /api/v1/production/readiness`
+- `POST /api/v1/production/analytics/events`
+- `POST /api/v1/production/beta/invites`
+- `POST /api/v1/production/beta/access-events`
+- `POST /api/v1/production/backup-restore-drills`
+- `POST /api/v1/production/observability/signals`
+- `POST /api/v1/production/performance/budgets`
+- `POST /api/v1/production/readiness-checks`

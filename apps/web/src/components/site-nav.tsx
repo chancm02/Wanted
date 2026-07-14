@@ -9,6 +9,7 @@ import {
   LayoutDashboard,
   Megaphone,
   PlusCircle,
+  Rocket,
   ShieldCheck,
   Trophy
 } from "lucide-react";
@@ -24,6 +25,7 @@ const navItems = [
   { href: "/app/rewards", label: "Rewards", icon: Trophy },
   { href: "/app/monetization", label: "Growth", icon: Megaphone },
   { href: "/app/operations", label: "Operations", icon: ShieldCheck },
+  { href: "/app/production", label: "Beta", icon: Rocket },
   { href: "/app/foundation", label: "Foundation", icon: Boxes },
   { href: "/status", label: "Status", icon: Activity },
   { href: "/app/discover", label: "Discover", icon: Compass }

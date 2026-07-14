@@ -30,6 +30,8 @@ Iteration 9 adds tests for paid-placement pricing, integrity policy invariants, 
 
 Iteration 10 adds tests for deterministic operating coverage math, Operations dashboard APIs, conversation/message APIs, Notification and preference APIs, moderation report/action APIs, dispute APIs, verification APIs, Admin Action APIs, Economics Snapshot APIs, and Operations workspace interaction.
 
+Iteration 11 adds tests for readiness scoring, beta access decisions, Production Readiness dashboard APIs, analytics event APIs, beta invite/access APIs, observability signal APIs, backup/restore drill APIs, performance budget APIs, readiness check APIs, SEO/accessibility hardening, and Production Readiness workspace interaction.
+
 ## Frontend
 
 Frontend validation includes:
@@ -40,7 +42,7 @@ Frontend validation includes:
 - Vitest component tests.
 - Next.js production build.
 
-Current tests include smoke rendering, navigation, system status rendering, create Want form submission, discovery rendering, Want page interaction, Hunt rendering, Match submission interaction, Provider workspace interaction, Demand workspace interaction, Rewards workspace interaction, Growth monetization workspace interaction, Operations workspace interaction, and an accessibility smoke check.
+Current tests include smoke rendering, navigation, system status rendering, create Want form submission, discovery rendering, Want page interaction, Hunt rendering, Match submission interaction, Provider workspace interaction, Demand workspace interaction, Rewards workspace interaction, Growth monetization workspace interaction, Operations workspace interaction, Production Readiness workspace interaction, and an accessibility smoke check.
 
 ## Smoke
 

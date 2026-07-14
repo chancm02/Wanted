@@ -7,6 +7,7 @@ import {
   Megaphone,
   MessageSquare,
   PlusCircle,
+  Rocket,
   ShieldCheck,
   Trophy,
   UserRound
@@ -27,7 +28,8 @@ type Panel = {
     | "/app/demand"
     | "/app/rewards"
     | "/app/monetization"
-    | "/app/operations";
+    | "/app/operations"
+    | "/app/production";
 };
 
 const panels: Panel[] = [
@@ -78,6 +80,12 @@ const panels: Panel[] = [
     icon: <ShieldCheck aria-hidden="true" size={22} />,
     description: "Operate messaging, notifications, moderation, verification, and economics.",
     href: "/app/operations"
+  },
+  {
+    title: "Beta",
+    icon: <Rocket aria-hidden="true" size={22} />,
+    description: "Track production readiness, analytics, backup drills, and beta access.",
+    href: "/app/production"
   },
   {
     title: "Messages",

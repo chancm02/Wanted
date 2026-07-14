@@ -12,6 +12,7 @@ from wanted.core.config import get_settings
 from wanted.db import models  # noqa: F401
 from wanted.db.base import Base
 from wanted.domains.admin import models as admin_models  # noqa: F401
+from wanted.domains.analytics import models as analytics_models  # noqa: F401
 from wanted.domains.bounties import models as bounty_models  # noqa: F401
 from wanted.domains.categories import models as category_models  # noqa: F401
 from wanted.domains.demand import models as demand_models  # noqa: F401
