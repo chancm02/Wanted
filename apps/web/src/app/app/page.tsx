@@ -1,4 +1,12 @@
-import { Bell, Boxes, Compass, MessageSquare, PlusCircle, UserRound } from "lucide-react";
+import {
+  Bell,
+  Boxes,
+  BriefcaseBusiness,
+  Compass,
+  MessageSquare,
+  PlusCircle,
+  UserRound
+} from "lucide-react";
 import Link from "next/link";
 import { EmptyState } from "@/components/empty-state";
 
@@ -6,7 +14,7 @@ type Panel = {
   title: string;
   icon: React.ReactNode;
   description: string;
-  href?: "/app/foundation" | "/app/create-want" | "/app/discover" | "/app/hunts";
+  href?: "/app/foundation" | "/app/create-want" | "/app/discover" | "/app/hunts" | "/app/providers";
 };
 
 const panels: Panel[] = [
@@ -27,6 +35,12 @@ const panels: Panel[] = [
     icon: <Bell aria-hidden="true" size={22} />,
     description: "Join active Hunts and submit evidence-backed Matches.",
     href: "/app/hunts"
+  },
+  {
+    title: "Providers",
+    icon: <BriefcaseBusiness aria-hidden="true" size={22} />,
+    description: "Create Provider profiles, submit Offers, and request lead unlocks.",
+    href: "/app/providers"
   },
   {
     title: "Messages",

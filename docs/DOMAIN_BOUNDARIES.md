@@ -35,3 +35,5 @@ Iteration 3 activates the Wants boundary with universal Want records, schema-dri
 Iteration 4 expands the Wants boundary into the alpha demand surface: public discovery, public and workspace Want pages, follow/save interactions, and Want activity events. Follow/save records use a client reference until real account sessions are introduced.
 
 Iteration 5 activates the Hunts and Matches boundaries with public Hunt pages, Finder participation, evidence-backed Match submissions, duplicate keys, and deterministic requirement evaluation rows. Finder identity still uses client references until real sessions exist.
+
+Iteration 6 activates the Providers, Offers, and Monetization boundaries with Provider profiles, distinct Offer submissions, deterministic Offer requirement evaluations, Provider subscription intent records, and Lead Unlock intent records. Provider identity still uses client references until real sessions exist, and monetization records do not process real payments.

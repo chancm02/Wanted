@@ -1,9 +1,8 @@
 from __future__ import annotations
 
 import re
-from collections.abc import Callable
-from decimal import Decimal, InvalidOperation
-from typing import Any, cast
+from decimal import Decimal
+from typing import cast
 from uuid import UUID
 
 from sqlalchemy import func, select
@@ -27,6 +26,7 @@ from wanted.domains.hunts.schemas import (
     SubmitMatchRequest,
 )
 from wanted.domains.matches.models import MatchRequirementEvaluation, MatchSubmission
+from wanted.domains.requirements.evaluation import evaluate_candidate_against_requirements
 from wanted.domains.wants.models import Want, WantActivityEvent, WantRequirement
 from wanted.domains.wants.schemas import WantRead, WantSummaryRead
 from wanted.domains.wants.service import get_discoverable_want_by_identifier
@@ -394,107 +394,26 @@ def evaluate_match_against_requirements(
     requirements: list[WantRequirement],
     request: SubmitMatchRequest,
 ) -> DeterministicEvaluationRead:
-    outcomes = [evaluate_requirement(requirement, request) for requirement in requirements]
-    if not outcomes:
-        return DeterministicEvaluationRead(
-            fit_score=Decimal("0.00"),
-            evaluations=[],
-            evaluated_requirements=0,
-        )
-
-    matched = sum(1 for outcome in outcomes if outcome.result == "matched")
-    partial = sum(1 for outcome in outcomes if outcome.result == "partial")
-    score = (
-        (Decimal(matched) + (Decimal(partial) * Decimal("0.50"))) / Decimal(len(outcomes))
-    ) * 100
+    result = evaluate_candidate_against_requirements(
+        requirements,
+        price=request.price,
+        location_label=request.location_label,
+        structured_attributes=request.structured_attributes,
+    )
     return DeterministicEvaluationRead(
-        fit_score=score.quantize(Decimal("0.01")),
-        evaluations=outcomes,
-        evaluated_requirements=len(outcomes),
+        fit_score=result.fit_score,
+        evaluations=[
+            EvaluationOutcome(
+                field_key=evaluation.field_key,
+                result=evaluation.result,
+                explanation=evaluation.explanation,
+                desired_value=evaluation.desired_value,
+                matched_value=evaluation.matched_value,
+            )
+            for evaluation in result.evaluations
+        ],
+        evaluated_requirements=result.evaluated_requirements,
     )
-
-
-def evaluate_requirement(
-    requirement: WantRequirement, request: SubmitMatchRequest
-) -> EvaluationOutcome:
-    desired_value = requirement.desired_value.get("value")
-    matched_value = extract_match_value(requirement.field_key, request)
-    if matched_value is None or matched_value == "":
-        return EvaluationOutcome(
-            field_key=requirement.field_key,
-            result="missing",
-            explanation="Candidate did not include this requirement field.",
-            desired_value=requirement.desired_value,
-            matched_value={},
-        )
-
-    result = compare_values(requirement.operator, desired_value, matched_value)
-    return EvaluationOutcome(
-        field_key=requirement.field_key,
-        result=result,
-        explanation=build_evaluation_explanation(requirement.operator, result),
-        desired_value=requirement.desired_value,
-        matched_value={"value": matched_value},
-    )
-
-
-def extract_match_value(field_key: str, request: SubmitMatchRequest) -> Any:
-    if field_key in request.structured_attributes:
-        return request.structured_attributes[field_key]
-    if field_key in {"budget_max", "price", "max_price"}:
-        return request.price
-    if field_key in {"service_location", "delivery_region"}:
-        return request.location_label
-    return None
-
-
-def compare_values(operator: str, desired_value: Any, matched_value: Any) -> str:
-    if operator == "equals":
-        return (
-            "matched"
-            if normalize_text(desired_value) == normalize_text(matched_value)
-            else "not_matched"
-        )
-    if operator == "contains":
-        desired = normalize_text(desired_value)
-        matched = normalize_text(matched_value)
-        return "matched" if desired in matched or matched in desired else "not_matched"
-    if operator == "gte":
-        return compare_decimal(
-            matched_value, desired_value, lambda matched, desired: matched >= desired
-        )
-    if operator == "lte":
-        return compare_decimal(
-            matched_value, desired_value, lambda matched, desired: matched <= desired
-        )
-    if operator in {"within_radius", "in"}:
-        return "partial" if matched_value else "missing"
-    return "partial"
-
-
-def compare_decimal(
-    left: Any,
-    right: Any,
-    predicate: Callable[[Decimal, Decimal], bool],
-) -> str:
-    try:
-        return "matched" if predicate(Decimal(str(left)), Decimal(str(right))) else "not_matched"
-    except (InvalidOperation, ValueError):
-        return "not_matched"
-
-
-def normalize_text(value: Any) -> str:
-    return NORMALIZE_PATTERN.sub(" ", str(value).lower()).strip()
-
-
-def build_evaluation_explanation(operator: str, result: str) -> str:
-    if result == "matched":
-        return f"Candidate satisfied the {operator} requirement."
-    if result == "partial":
-        return f"Candidate supplied data for the {operator} requirement."
-    if result == "missing":
-        return "Candidate did not include this requirement."
-    return f"Candidate did not satisfy the {operator} requirement."
 
 
 async def get_existing_duplicate_id(

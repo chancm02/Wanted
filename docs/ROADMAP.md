@@ -32,6 +32,8 @@ Status: implemented as Hunt tables, Finder participation, Match submission APIs,
 
 Introduce Provider profiles, Offers, paid access concepts, and first revenue experiments.
 
+Status: implemented as Provider profiles, Provider opportunity APIs, distinct Offer submissions, deterministic Offer evaluations, Provider subscription intent records, Lead Unlock intent records, and a Provider workspace.
+
 ## Iteration 7: I Want This Too, derived Wants, demand clusters, and buying groups
 
 Support demand aggregation and compatible Want clusters.

@@ -7,7 +7,16 @@ from fastapi.responses import JSONResponse
 
 from wanted import __version__
 from wanted.api.middleware import RequestIdMiddleware, SecurityHeadersMiddleware
-from wanted.api.routes import categories, foundation, health, hunts, identity, status, wants
+from wanted.api.routes import (
+    categories,
+    foundation,
+    health,
+    hunts,
+    identity,
+    providers,
+    status,
+    wants,
+)
 from wanted.core.config import Settings, get_settings
 from wanted.core.errors import AppError
 from wanted.core.logging import configure_logging
@@ -43,6 +52,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(categories.router, prefix="/api/v1")
     app.include_router(wants.router, prefix="/api/v1")
     app.include_router(hunts.router, prefix="/api/v1")
+    app.include_router(providers.router, prefix="/api/v1")
     app.include_router(foundation.router, prefix="/api/v1")
     app.include_router(status.router, prefix="/api/v1")
 

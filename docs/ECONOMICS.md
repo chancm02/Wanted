@@ -15,6 +15,8 @@ Wanted must monetize early without requiring AI operating costs or massive consu
 - Sponsored Hunts.
 - Qualified leads.
 
+Iteration 6 models Provider subscription and Lead Unlock intent records so pricing, entitlements, idempotency, and payment state are audit-ready before a payment provider is integrated. These records do not claim cash collection until a real payment processor is added.
+
 ## Later revenue streams
 
 - Transaction fees.

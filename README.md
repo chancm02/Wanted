@@ -2,7 +2,7 @@
 
 Wanted is a category-agnostic, human-powered demand network and reverse marketplace. People post what they want; human Finders and Providers compete to make it happen.
 
-This repository currently includes Iterations 1-5: a production-oriented foundation, identity/category/schema foundations, the first universal Want creation flow, the invite-only-alpha discovery surface, and the first human Finder/Hunt/Match workflow. It deliberately avoids real authentication, payments, AI runtime behavior, and later marketplace modules.
+This repository currently includes Iterations 1-6: a production-oriented foundation, identity/category/schema foundations, the first universal Want creation flow, the invite-only-alpha discovery surface, the first human Finder/Hunt/Match workflow, and Provider Offers with early monetization architecture. It deliberately avoids real authentication, real payment processing, AI runtime behavior, and later marketplace modules.
 
 ## Prerequisites
 
@@ -44,6 +44,7 @@ The services are:
 - Create Want: http://localhost:3000/app/create-want
 - Discover Wants: http://localhost:3000/app/discover
 - Finder Hunts: http://localhost:3000/app/hunts
+- Provider workspace: http://localhost:3000/app/providers
 
 ## Stop the application
 
@@ -161,3 +162,14 @@ docker compose logs -f redis
 - `GET /api/v1/hunts/{identifier}`
 - `POST /api/v1/hunts/{identifier}/join`
 - `POST /api/v1/hunts/{identifier}/matches`
+
+## Iteration 6 API routes
+
+- `POST /api/v1/providers`
+- `GET /api/v1/providers`
+- `GET /api/v1/providers/opportunities`
+- `GET /api/v1/providers/{identifier}`
+- `POST /api/v1/providers/{identifier}/subscriptions`
+- `GET /api/v1/providers/{identifier}/offers`
+- `POST /api/v1/providers/{identifier}/offers/{want_identifier}`
+- `POST /api/v1/providers/{identifier}/lead-unlocks`
