@@ -14,6 +14,8 @@ Current test coverage includes health, readiness, status, configuration, databas
 
 Iteration 2 adds tests for launch role/category seed scope, identity role APIs, category APIs, requirement schema APIs, and foundation status APIs.
 
+Iteration 3 adds tests for Want requirement validation and the Want create/list/read API routes.
+
 ## Frontend
 
 Frontend validation includes:
@@ -24,7 +26,7 @@ Frontend validation includes:
 - Vitest component tests.
 - Next.js production build.
 
-Current tests include smoke rendering, navigation, system status rendering, and an accessibility smoke check.
+Current tests include smoke rendering, navigation, system status rendering, create Want form submission, and an accessibility smoke check.
 
 ## Smoke
 

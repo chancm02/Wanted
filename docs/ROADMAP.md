@@ -14,6 +14,8 @@ Status: implemented as foundation tables, seed records, read APIs, and frontend 
 
 Implement universal Wants, structured requirements, draft/publish states, and a create flow.
 
+Status: implemented as universal Want tables, schema-driven requirement validation, create/list/read APIs, and a frontend create Want screen.
+
 ## Iteration 4: Discovery, Want pages, follows, saves, and activity
 
 Build public/private Want pages, discovery, following, saving, and activity feeds. This is the target point for invite-only alpha.

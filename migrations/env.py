@@ -14,6 +14,7 @@ from wanted.db.base import Base
 from wanted.domains.categories import models as category_models  # noqa: F401
 from wanted.domains.identity import models as identity_models  # noqa: F401
 from wanted.domains.requirements import models as requirement_models  # noqa: F401
+from wanted.domains.wants import models as want_models  # noqa: F401
 
 config = context.config
 

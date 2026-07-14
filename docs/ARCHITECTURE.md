@@ -4,12 +4,12 @@ Wanted is a modular monolith with a Next.js frontend, FastAPI backend, Celery wo
 
 ## System shape
 
-- `apps/web`: Next.js app, TypeScript, Tailwind CSS, accessible UI primitives, status page, and application shell placeholder.
+- `apps/web`: Next.js app, TypeScript, Tailwind CSS, accessible UI primitives, status page, app shell, and create Want flow.
 - `src/wanted/api`: FastAPI application factory, middleware, error handlers, and versioned routes.
 - `src/wanted/workers`: Celery app and safe example task.
 - `src/wanted/core`: configuration, logging, identifiers, UTC time, money, pagination, and errors.
 - `src/wanted/db`: SQLAlchemy setup, transactions, base conventions, and foundation models.
-- `src/wanted/domains`: empty or minimal future domain boundaries.
+- `src/wanted/domains`: domain boundaries for identity, categories, requirements, Wants, and future marketplace modules.
 - `migrations`: Alembic migration history.
 
 ## Boundary rules
@@ -37,7 +37,12 @@ Iteration 2 adds early domain foundation tables:
 - `requirement_schemas`.
 - `requirement_definitions`.
 
-No Want, Match, Offer, Bounty, Ledger, Reputation, or Outcome product tables are created yet.
+Iteration 3 adds the first universal demand tables:
+
+- `wants`.
+- `want_requirements`.
+
+No Match, Offer, Bounty, Ledger, Reputation, or Outcome product tables are created yet.
 
 ## Iteration 2 endpoints
 
@@ -45,6 +50,12 @@ No Want, Match, Offer, Bounty, Ledger, Reputation, or Outcome product tables are
 - `GET /api/v1/categories`.
 - `GET /api/v1/categories/{category_slug}/requirement-schema`.
 - `GET /api/v1/foundation/iteration-2`.
+
+## Iteration 3 endpoints
+
+- `POST /api/v1/wants`.
+- `GET /api/v1/wants`.
+- `GET /api/v1/wants/{identifier}`.
 
 ## Runtime concerns
 

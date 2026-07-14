@@ -6,7 +6,7 @@ type Panel = {
   title: string;
   icon: React.ReactNode;
   description: string;
-  href?: "/app/foundation";
+  href?: "/app/foundation" | "/app/create-want";
 };
 
 const panels: Panel[] = [
@@ -18,7 +18,8 @@ const panels: Panel[] = [
   {
     title: "Create Want",
     icon: <PlusCircle aria-hidden="true" size={22} />,
-    description: "The universal Want creation flow is planned for Iteration 3."
+    description: "Create a universal Want using category requirement schemas.",
+    href: "/app/create-want"
   },
   {
     title: "Hunts",
@@ -57,7 +58,7 @@ export default function AppShellPage() {
           Auth deferred
         </span>
       </div>
-      <section className="grid gap-4 md:grid-cols-2 xl:grid-cols-5">
+      <section className="grid gap-4 md:grid-cols-2 xl:grid-cols-6">
         {panels.map((panel) =>
           panel.href ? (
             <Link key={panel.title} href={panel.href}>

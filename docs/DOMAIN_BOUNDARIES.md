@@ -2,7 +2,7 @@
 
 The backend uses explicit module boundaries so future iterations can add behavior incrementally without turning the codebase into one large routes folder.
 
-## Current Iteration 1 boundaries
+## Domain map
 
 - `identity`: accounts, roles, sessions, verification, and profile identity.
 - `categories`: category families, category metadata, and category governance.
@@ -28,4 +28,6 @@ The backend uses explicit module boundaries so future iterations can add behavio
 - `admin`: operational controls and internal tools.
 - `future_agents`: architectural placeholder for later AI Agent participation.
 
-Iteration 2 activates the identity, categories, and requirements boundaries with database-backed foundations only. It does not implement real authentication, Want creation, matching, offers, payments, moderation workflows, or AI runtime behavior.
+Iteration 2 activates the identity, categories, and requirements boundaries with database-backed foundations only.
+
+Iteration 3 activates the Wants boundary with universal Want records, schema-driven Want requirements, draft/publish states, and create/list/read APIs. It still does not implement real authentication, matching, offers, payments, moderation workflows, or AI runtime behavior.
