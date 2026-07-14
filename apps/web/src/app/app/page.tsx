@@ -4,6 +4,7 @@ import {
   BriefcaseBusiness,
   Compass,
   GitBranch,
+  Megaphone,
   MessageSquare,
   PlusCircle,
   Trophy,
@@ -23,7 +24,8 @@ type Panel = {
     | "/app/hunts"
     | "/app/providers"
     | "/app/demand"
-    | "/app/rewards";
+    | "/app/rewards"
+    | "/app/monetization";
 };
 
 const panels: Panel[] = [
@@ -62,6 +64,12 @@ const panels: Panel[] = [
     icon: <Trophy aria-hidden="true" size={22} />,
     description: "Create bounties, queue payouts, record outcomes, and rank Finders.",
     href: "/app/rewards"
+  },
+  {
+    title: "Growth",
+    icon: <Megaphone aria-hidden="true" size={22} />,
+    description: "Manage featured Wants, promotions, Finder Pro, referrals, and sponsorships.",
+    href: "/app/monetization"
   },
   {
     title: "Messages",

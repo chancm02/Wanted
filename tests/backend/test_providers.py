@@ -57,6 +57,7 @@ def test_deterministic_offer_evaluation_scores_requirement_fit() -> None:
 
     assert result.fit_score == Decimal("100.00")
     assert [evaluation.result for evaluation in result.evaluations] == ["matched", "matched"]
+    assert result.evaluations[1].matched_value == {"value": "24500.00"}
 
 
 def test_provider_create_endpoint(monkeypatch) -> None:

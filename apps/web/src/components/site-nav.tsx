@@ -7,6 +7,7 @@ import {
   GitBranch,
   Home,
   LayoutDashboard,
+  Megaphone,
   PlusCircle,
   Trophy
 } from "lucide-react";
@@ -20,6 +21,7 @@ const navItems = [
   { href: "/app/providers", label: "Providers", icon: BriefcaseBusiness },
   { href: "/app/demand", label: "Demand", icon: GitBranch },
   { href: "/app/rewards", label: "Rewards", icon: Trophy },
+  { href: "/app/monetization", label: "Growth", icon: Megaphone },
   { href: "/app/foundation", label: "Foundation", icon: Boxes },
   { href: "/status", label: "Status", icon: Activity },
   { href: "/app/discover", label: "Discover", icon: Compass }

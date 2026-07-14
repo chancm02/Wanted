@@ -91,7 +91,7 @@ def evaluate_requirement(
         result=result,
         explanation=build_evaluation_explanation(requirement.operator, result),
         desired_value=requirement.desired_value,
-        matched_value={"value": matched_value},
+        matched_value={"value": to_json_value(matched_value)},
     )
 
 
@@ -158,3 +158,13 @@ def build_evaluation_explanation(operator: str, result: str) -> str:
     if result == "missing":
         return "Candidate did not include this requirement."
     return f"Candidate did not satisfy the {operator} requirement."
+
+
+def to_json_value(value: Any) -> Any:
+    if isinstance(value, Decimal):
+        return str(value.quantize(Decimal("0.01")))
+    if isinstance(value, Mapping):
+        return {str(key): to_json_value(item) for key, item in value.items()}
+    if isinstance(value, list | tuple):
+        return [to_json_value(item) for item in value]
+    return value

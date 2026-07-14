@@ -14,6 +14,7 @@ from wanted.api.routes import (
     health,
     hunts,
     identity,
+    monetization,
     providers,
     rewards,
     status,
@@ -57,6 +58,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(providers.router, prefix="/api/v1")
     app.include_router(demand.router, prefix="/api/v1")
     app.include_router(rewards.router, prefix="/api/v1")
+    app.include_router(monetization.router, prefix="/api/v1")
     app.include_router(foundation.router, prefix="/api/v1")
     app.include_router(status.router, prefix="/api/v1")
 

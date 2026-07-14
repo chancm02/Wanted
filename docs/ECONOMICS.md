@@ -19,6 +19,8 @@ Iteration 6 models Provider subscription and Lead Unlock intent records so prici
 
 Iteration 8 models Bounty funding intents, ledger accounts, double-entry ledger entries, payout intents, platform fee attribution, and Finder payable balances. These records make economics auditable without claiming that funds were charged, held, or paid by an external processor.
 
+Iteration 9 models Featured Want, Priority Hunt, Promoted Offer, Finder Pro, Referral, and Sponsored Hunt intent records. Each paid surface stores disclosure and integrity-policy metadata so monetization can be tested without overriding organic comparison, fit scores, reputation, or seeker choice.
+
 ## Later revenue streams
 
 - Transaction fees.

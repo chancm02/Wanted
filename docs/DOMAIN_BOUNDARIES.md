@@ -41,3 +41,5 @@ Iteration 6 activates the Providers, Offers, and Monetization boundaries with Pr
 Iteration 7 activates the Demand boundary with Demand Clusters, I Want This Too joins, derived Want records, and buying group membership. Demand joins still use client references until real sessions exist, and cluster compatibility is deterministic and conservative until richer similarity scoring is introduced.
 
 Iteration 8 activates the Bounties, Ledger, Reputation, and Outcomes boundaries with Bounty funding intents, Bounty Awards, Payout Intents, append-only ledger entries, contextual Reputation Events, projected Finder leaderboards, Outcome records, and Outcome attribution. Participant identity still uses client references until real sessions exist, and money movement records remain architectural until a real payment processor is integrated.
+
+Iteration 9 expands the Monetization boundary with Featured Want, Priority Hunt, Promoted Offer, Finder Pro, Referral, and Sponsored Hunt intent records. Paid products carry explicit disclosure labels and integrity policies so growth experiments do not rewrite organic fit scores, seeker decisions, or Reputation projections.

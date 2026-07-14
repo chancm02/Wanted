@@ -2,7 +2,7 @@
 
 Wanted is a category-agnostic, human-powered demand network and reverse marketplace. People post what they want; human Finders and Providers compete to make it happen.
 
-This repository currently includes Iterations 1-8: a production-oriented foundation, identity/category/schema foundations, the first universal Want creation flow, the invite-only-alpha discovery surface, the first human Finder/Hunt/Match workflow, Provider Offers with early monetization architecture, demand aggregation with I Want This Too, derived Wants, and buying groups, plus bounty, ledger, payout-intent, reputation, outcome, and leaderboard foundations. It deliberately avoids real authentication, real payment processing, AI runtime behavior, and later operational marketplace modules.
+This repository currently includes Iterations 1-9: a production-oriented foundation, identity/category/schema foundations, the first universal Want creation flow, the invite-only-alpha discovery surface, the first human Finder/Hunt/Match workflow, Provider Offers with early monetization architecture, demand aggregation with I Want This Too, derived Wants, and buying groups, bounty/ledger/reputation/outcome foundations, plus featured Wants, priority/sponsored Hunts, promoted Offers, Finder Pro, and referrals. It deliberately avoids real authentication, real payment processing, AI runtime behavior, and later operational marketplace modules.
 
 ## Prerequisites
 
@@ -47,6 +47,7 @@ The services are:
 - Provider workspace: http://localhost:3000/app/providers
 - Demand clusters: http://localhost:3000/app/demand
 - Rewards workspace: http://localhost:3000/app/rewards
+- Growth monetization: http://localhost:3000/app/monetization
 
 ## Stop the application
 
@@ -192,3 +193,15 @@ docker compose logs -f redis
 - `GET /api/v1/rewards/leaderboards/finders`
 - `GET /api/v1/rewards/ledger/accounts`
 - `GET /api/v1/rewards/ledger/overview`
+
+## Iteration 9 API routes
+
+- `GET /api/v1/monetization/dashboard`
+- `GET /api/v1/monetization/pricing`
+- `POST /api/v1/monetization/wants/{identifier}/featured`
+- `POST /api/v1/monetization/wants/{identifier}/priority-hunt`
+- `POST /api/v1/monetization/providers/{provider_identifier}/offers/{offer_id}/promotion`
+- `POST /api/v1/monetization/finders/pro`
+- `POST /api/v1/monetization/referrals/codes`
+- `POST /api/v1/monetization/referrals/attributions`
+- `POST /api/v1/monetization/wants/{identifier}/sponsored-hunt`

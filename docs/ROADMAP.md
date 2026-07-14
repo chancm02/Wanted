@@ -50,6 +50,8 @@ Status: implemented as Bounty records, ledger accounts/entries/balances, Bounty 
 
 Expand monetization while preserving organic evaluation and reputation integrity.
 
+Status: implemented as paid-placement intent records for Featured Wants, Priority Hunts, Promoted Offers, Finder Pro subscriptions, Referral Codes and attributions, Sponsored Hunts, integrity-policy metadata, pricing APIs, and a Growth monetization workspace.
+
 ## Iteration 10: Messaging, notifications, moderation, disputes, verification, admin, and economics dashboard
 
 Build operational systems required for a real marketplace.
