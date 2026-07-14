@@ -14,29 +14,43 @@ Status: implemented as foundation tables, seed records, read APIs, and frontend 
 
 Implement universal Wants, structured requirements, draft/publish states, and a create flow.
 
+Status: implemented as universal Want tables, schema-driven requirement validation, create/list/read APIs, and a frontend create Want screen.
+
 ## Iteration 4: Discovery, Want pages, follows, saves, and activity
 
 Build public/private Want pages, discovery, following, saving, and activity feeds. This is the target point for invite-only alpha.
+
+Status: implemented as public discovery, public/workspace Want pages, follow/save APIs, and Want activity events.
 
 ## Iteration 5: Finders, Hunts, Match submissions, and deterministic comparison
 
 Activate human Finder workflows, Hunt participation, Match submission, evidence, duplicate handling, and requirement evaluation.
 
+Status: implemented as Hunt tables, Finder participation, Match submission APIs, duplicate detection keys, deterministic requirement evaluations, and a Finder Hunt workspace.
+
 ## Iteration 6: Providers, Offers, subscriptions, lead unlock architecture, and early monetization
 
 Introduce Provider profiles, Offers, paid access concepts, and first revenue experiments.
+
+Status: implemented as Provider profiles, Provider opportunity APIs, distinct Offer submissions, deterministic Offer evaluations, Provider subscription intent records, Lead Unlock intent records, and a Provider workspace.
 
 ## Iteration 7: I Want This Too, derived Wants, demand clusters, and buying groups
 
 Support demand aggregation and compatible Want clusters.
 
+Status: implemented as Demand Cluster tables, I Want This Too APIs, derived Want creation, buying group membership, Want-page demand actions, and a Demand workspace.
+
 ## Iteration 8: Bounties, ledger, payouts architecture, reputation, outcomes, and leaderboards
 
 Add ledger architecture, bounty flows, contextual reputation events, outcome records, and ranking foundations.
 
+Status: implemented as Bounty records, ledger accounts/entries/balances, Bounty Award and Payout Intent records, contextual Reputation Events and projections, Outcome records with attribution, Finder leaderboard APIs, and a Rewards workspace.
+
 ## Iteration 9: Featured Wants, Priority Hunts, Promoted Offers, Finder Pro, referrals, and sponsored Hunts
 
 Expand monetization while preserving organic evaluation and reputation integrity.
+
+Status: implemented as paid-placement intent records for Featured Wants, Priority Hunts, Promoted Offers, Finder Pro subscriptions, Referral Codes and attributions, Sponsored Hunts, integrity-policy metadata, pricing APIs, and a Growth monetization workspace.
 
 ## Iteration 10: Messaging, notifications, moderation, disputes, verification, admin, and economics dashboard
 

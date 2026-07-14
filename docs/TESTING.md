@@ -14,6 +14,20 @@ Current test coverage includes health, readiness, status, configuration, databas
 
 Iteration 2 adds tests for launch role/category seed scope, identity role APIs, category APIs, requirement schema APIs, and foundation status APIs.
 
+Iteration 3 adds tests for Want requirement validation and the Want create/list/read API routes.
+
+Iteration 4 adds tests for discovery, Want page payloads, follow/save APIs, discovery rendering, and Want page interaction.
+
+Iteration 5 adds tests for deterministic Match evaluation, Hunt APIs, Match submission APIs, Hunt list rendering, and Match submission rendering.
+
+Iteration 6 adds tests for deterministic Offer evaluation, Provider profile APIs, Provider opportunity APIs, subscription intent APIs, Offer submission APIs, Lead Unlock APIs, and Provider workspace interaction.
+
+Iteration 7 adds tests for deterministic demand compatibility, Demand Cluster APIs, I Want This Too APIs, Demand workspace rendering, and Want-page demand actions.
+
+Iteration 8 adds tests for deterministic bounty splits, outcome reputation scoring, Rewards dashboard APIs, Bounty creation APIs, Bounty Award and Payout Intent APIs, Outcome recording APIs, and Rewards workspace interaction.
+
+Iteration 9 adds tests for paid-placement pricing, integrity policy invariants, Monetization dashboard APIs, Featured Want APIs, Priority Hunt APIs, Promoted Offer APIs, Finder Pro APIs, Referral APIs, Sponsored Hunt APIs, and Growth workspace interaction.
+
 ## Frontend
 
 Frontend validation includes:
@@ -24,7 +38,7 @@ Frontend validation includes:
 - Vitest component tests.
 - Next.js production build.
 
-Current tests include smoke rendering, navigation, system status rendering, and an accessibility smoke check.
+Current tests include smoke rendering, navigation, system status rendering, create Want form submission, discovery rendering, Want page interaction, Hunt rendering, Match submission interaction, Provider workspace interaction, Demand workspace interaction, Rewards workspace interaction, Growth monetization workspace interaction, and an accessibility smoke check.
 
 ## Smoke
 

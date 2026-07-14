@@ -4,12 +4,12 @@ Wanted is a modular monolith with a Next.js frontend, FastAPI backend, Celery wo
 
 ## System shape
 
-- `apps/web`: Next.js app, TypeScript, Tailwind CSS, accessible UI primitives, status page, and application shell placeholder.
+- `apps/web`: Next.js app, TypeScript, Tailwind CSS, accessible UI primitives, status page, app shell, create Want flow, discovery, Want pages, Finder Hunt workspace, Provider workspace, Demand workspace, Rewards workspace, and Growth monetization workspace.
 - `src/wanted/api`: FastAPI application factory, middleware, error handlers, and versioned routes.
 - `src/wanted/workers`: Celery app and safe example task.
 - `src/wanted/core`: configuration, logging, identifiers, UTC time, money, pagination, and errors.
 - `src/wanted/db`: SQLAlchemy setup, transactions, base conventions, and foundation models.
-- `src/wanted/domains`: empty or minimal future domain boundaries.
+- `src/wanted/domains`: domain boundaries for identity, categories, requirements, Wants, and future marketplace modules.
 - `migrations`: Alembic migration history.
 
 ## Boundary rules
@@ -37,7 +37,67 @@ Iteration 2 adds early domain foundation tables:
 - `requirement_schemas`.
 - `requirement_definitions`.
 
-No Want, Match, Offer, Bounty, Ledger, Reputation, or Outcome product tables are created yet.
+Iteration 3 adds the first universal demand tables:
+
+- `wants`.
+- `want_requirements`.
+
+Iteration 4 adds alpha interaction and activity tables:
+
+- `want_follows`.
+- `saved_wants`.
+- `want_activity_events`.
+
+Iteration 5 adds Finder workflow and deterministic comparison tables:
+
+- `hunts`.
+- `hunt_participants`.
+- `match_submissions`.
+- `match_requirement_evaluations`.
+
+Iteration 6 adds Provider, Offer, and early monetization architecture tables:
+
+- `provider_profiles`.
+- `offer_submissions`.
+- `offer_requirement_evaluations`.
+- `provider_subscriptions`.
+- `lead_unlocks`.
+
+Iteration 7 adds demand aggregation tables:
+
+- `demand_clusters`.
+- `demand_cluster_members`.
+- `demand_joins`.
+- `derived_wants`.
+- `buying_groups`.
+- `buying_group_members`.
+
+Iteration 8 adds value-flow and outcome tables:
+
+- `ledger_accounts`.
+- `ledger_entries`.
+- `ledger_balances`.
+- `bounties`.
+- `bounty_awards`.
+- `payout_intents`.
+- `reputation_events`.
+- `reputation_projections`.
+- `outcome_records`.
+- `outcome_attributions`.
+
+Provider subscriptions, lead unlocks, bounties, and payout intents are architecture records only; real payment processing is not active.
+
+Iteration 9 adds monetization growth tables:
+
+- `featured_want_placements`.
+- `priority_hunt_placements`.
+- `promoted_offer_placements`.
+- `finder_pro_subscriptions`.
+- `referral_codes`.
+- `referral_attributions`.
+- `sponsored_hunt_placements`.
+
+Paid placement records store disclosure labels and integrity policies; they do not mutate Match/Offer fit scores or Reputation projections.
 
 ## Iteration 2 endpoints
 
@@ -45,6 +105,68 @@ No Want, Match, Offer, Bounty, Ledger, Reputation, or Outcome product tables are
 - `GET /api/v1/categories`.
 - `GET /api/v1/categories/{category_slug}/requirement-schema`.
 - `GET /api/v1/foundation/iteration-2`.
+
+## Iteration 3 endpoints
+
+- `POST /api/v1/wants`.
+- `GET /api/v1/wants`.
+- `GET /api/v1/wants/{identifier}`.
+
+## Iteration 4 endpoints
+
+- `GET /api/v1/wants/discovery`.
+- `GET /api/v1/wants/{identifier}/page`.
+- `POST /api/v1/wants/{identifier}/follow`.
+- `DELETE /api/v1/wants/{identifier}/follow`.
+- `POST /api/v1/wants/{identifier}/save`.
+- `DELETE /api/v1/wants/{identifier}/save`.
+
+## Iteration 5 endpoints
+
+- `GET /api/v1/hunts`.
+- `GET /api/v1/hunts/{identifier}`.
+- `POST /api/v1/hunts/{identifier}/join`.
+- `POST /api/v1/hunts/{identifier}/matches`.
+
+## Iteration 6 endpoints
+
+- `POST /api/v1/providers`.
+- `GET /api/v1/providers`.
+- `GET /api/v1/providers/opportunities`.
+- `GET /api/v1/providers/{identifier}`.
+- `POST /api/v1/providers/{identifier}/subscriptions`.
+- `GET /api/v1/providers/{identifier}/offers`.
+- `POST /api/v1/providers/{identifier}/offers/{want_identifier}`.
+- `POST /api/v1/providers/{identifier}/lead-unlocks`.
+
+## Iteration 7 endpoints
+
+- `GET /api/v1/demand/clusters`.
+- `GET /api/v1/demand/wants/{identifier}`.
+- `POST /api/v1/demand/wants/{identifier}/join`.
+
+## Iteration 8 endpoints
+
+- `GET /api/v1/rewards/dashboard`.
+- `GET /api/v1/rewards/wants/{identifier}/bounties`.
+- `POST /api/v1/rewards/wants/{identifier}/bounties`.
+- `POST /api/v1/rewards/bounties/{bounty_id}/awards`.
+- `POST /api/v1/rewards/wants/{identifier}/outcomes`.
+- `GET /api/v1/rewards/leaderboards/finders`.
+- `GET /api/v1/rewards/ledger/accounts`.
+- `GET /api/v1/rewards/ledger/overview`.
+
+## Iteration 9 endpoints
+
+- `GET /api/v1/monetization/dashboard`.
+- `GET /api/v1/monetization/pricing`.
+- `POST /api/v1/monetization/wants/{identifier}/featured`.
+- `POST /api/v1/monetization/wants/{identifier}/priority-hunt`.
+- `POST /api/v1/monetization/providers/{provider_identifier}/offers/{offer_id}/promotion`.
+- `POST /api/v1/monetization/finders/pro`.
+- `POST /api/v1/monetization/referrals/codes`.
+- `POST /api/v1/monetization/referrals/attributions`.
+- `POST /api/v1/monetization/wants/{identifier}/sponsored-hunt`.
 
 ## Runtime concerns
 

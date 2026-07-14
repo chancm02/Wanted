@@ -50,7 +50,7 @@ export default function HomePage() {
           <div className="flex items-center justify-between gap-4 border-b border-line pb-4">
             <div>
               <p className="text-sm font-semibold text-ink">Demand loop</p>
-              <p className="text-sm text-neutral-600">Iteration 1 placeholder surface</p>
+              <p className="text-sm text-neutral-600">Iteration 3 create surface</p>
             </div>
             <span className="rounded-md bg-signal px-3 py-1 text-sm font-semibold text-white">
               Ready
@@ -60,7 +60,7 @@ export default function HomePage() {
             <EmptyState
               icon={<SearchCheck aria-hidden="true" size={22} />}
               title="Structured Wants"
-              description="Universal demand records will arrive in Iteration 3."
+              description="Universal demand records now use category requirement schemas."
             />
             <EmptyState
               icon={<Handshake aria-hidden="true" size={22} />}

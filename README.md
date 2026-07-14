@@ -2,7 +2,7 @@
 
 Wanted is a category-agnostic, human-powered demand network and reverse marketplace. People post what they want; human Finders and Providers compete to make it happen.
 
-This repository is Iteration 1: a production-oriented foundation only. It deliberately avoids real authentication, payments, AI runtime behavior, and speculative marketplace tables.
+This repository currently includes Iterations 1-9: a production-oriented foundation, identity/category/schema foundations, the first universal Want creation flow, the invite-only-alpha discovery surface, the first human Finder/Hunt/Match workflow, Provider Offers with early monetization architecture, demand aggregation with I Want This Too, derived Wants, and buying groups, bounty/ledger/reputation/outcome foundations, plus featured Wants, priority/sponsored Hunts, promoted Offers, Finder Pro, and referrals. It deliberately avoids real authentication, real payment processing, AI runtime behavior, and later operational marketplace modules.
 
 ## Prerequisites
 
@@ -41,6 +41,13 @@ The services are:
 - API readiness: http://localhost:8000/ready
 - API docs: http://localhost:8000/docs
 - Iteration 2 foundation: http://localhost:3000/app/foundation
+- Create Want: http://localhost:3000/app/create-want
+- Discover Wants: http://localhost:3000/app/discover
+- Finder Hunts: http://localhost:3000/app/hunts
+- Provider workspace: http://localhost:3000/app/providers
+- Demand clusters: http://localhost:3000/app/demand
+- Rewards workspace: http://localhost:3000/app/rewards
+- Growth monetization: http://localhost:3000/app/monetization
 
 ## Stop the application
 
@@ -136,3 +143,65 @@ docker compose logs -f redis
 - `GET /api/v1/categories`
 - `GET /api/v1/categories/{category_slug}/requirement-schema`
 - `GET /api/v1/foundation/iteration-2`
+
+## Iteration 3 API routes
+
+- `POST /api/v1/wants`
+- `GET /api/v1/wants`
+- `GET /api/v1/wants/{identifier}`
+
+## Iteration 4 API routes
+
+- `GET /api/v1/wants/discovery`
+- `GET /api/v1/wants/{identifier}/page`
+- `POST /api/v1/wants/{identifier}/follow`
+- `DELETE /api/v1/wants/{identifier}/follow`
+- `POST /api/v1/wants/{identifier}/save`
+- `DELETE /api/v1/wants/{identifier}/save`
+
+## Iteration 5 API routes
+
+- `GET /api/v1/hunts`
+- `GET /api/v1/hunts/{identifier}`
+- `POST /api/v1/hunts/{identifier}/join`
+- `POST /api/v1/hunts/{identifier}/matches`
+
+## Iteration 6 API routes
+
+- `POST /api/v1/providers`
+- `GET /api/v1/providers`
+- `GET /api/v1/providers/opportunities`
+- `GET /api/v1/providers/{identifier}`
+- `POST /api/v1/providers/{identifier}/subscriptions`
+- `GET /api/v1/providers/{identifier}/offers`
+- `POST /api/v1/providers/{identifier}/offers/{want_identifier}`
+- `POST /api/v1/providers/{identifier}/lead-unlocks`
+
+## Iteration 7 API routes
+
+- `GET /api/v1/demand/clusters`
+- `GET /api/v1/demand/wants/{identifier}`
+- `POST /api/v1/demand/wants/{identifier}/join`
+
+## Iteration 8 API routes
+
+- `GET /api/v1/rewards/dashboard`
+- `GET /api/v1/rewards/wants/{identifier}/bounties`
+- `POST /api/v1/rewards/wants/{identifier}/bounties`
+- `POST /api/v1/rewards/bounties/{bounty_id}/awards`
+- `POST /api/v1/rewards/wants/{identifier}/outcomes`
+- `GET /api/v1/rewards/leaderboards/finders`
+- `GET /api/v1/rewards/ledger/accounts`
+- `GET /api/v1/rewards/ledger/overview`
+
+## Iteration 9 API routes
+
+- `GET /api/v1/monetization/dashboard`
+- `GET /api/v1/monetization/pricing`
+- `POST /api/v1/monetization/wants/{identifier}/featured`
+- `POST /api/v1/monetization/wants/{identifier}/priority-hunt`
+- `POST /api/v1/monetization/providers/{provider_identifier}/offers/{offer_id}/promotion`
+- `POST /api/v1/monetization/finders/pro`
+- `POST /api/v1/monetization/referrals/codes`
+- `POST /api/v1/monetization/referrals/attributions`
+- `POST /api/v1/monetization/wants/{identifier}/sponsored-hunt`
