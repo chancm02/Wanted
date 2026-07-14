@@ -4,6 +4,7 @@ import {
   Boxes,
   BriefcaseBusiness,
   Compass,
+  GitBranch,
   Home,
   LayoutDashboard,
   PlusCircle
@@ -16,6 +17,7 @@ const navItems = [
   { href: "/app/create-want", label: "Create", icon: PlusCircle },
   { href: "/app/hunts", label: "Hunts", icon: Bell },
   { href: "/app/providers", label: "Providers", icon: BriefcaseBusiness },
+  { href: "/app/demand", label: "Demand", icon: GitBranch },
   { href: "/app/foundation", label: "Foundation", icon: Boxes },
   { href: "/status", label: "Status", icon: Activity },
   { href: "/app/discover", label: "Discover", icon: Compass }

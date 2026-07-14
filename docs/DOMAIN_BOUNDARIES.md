@@ -37,3 +37,5 @@ Iteration 4 expands the Wants boundary into the alpha demand surface: public dis
 Iteration 5 activates the Hunts and Matches boundaries with public Hunt pages, Finder participation, evidence-backed Match submissions, duplicate keys, and deterministic requirement evaluation rows. Finder identity still uses client references until real sessions exist.
 
 Iteration 6 activates the Providers, Offers, and Monetization boundaries with Provider profiles, distinct Offer submissions, deterministic Offer requirement evaluations, Provider subscription intent records, and Lead Unlock intent records. Provider identity still uses client references until real sessions exist, and monetization records do not process real payments.
+
+Iteration 7 activates the Demand boundary with Demand Clusters, I Want This Too joins, derived Want records, and buying group membership. Demand joins still use client references until real sessions exist, and cluster compatibility is deterministic and conservative until richer similarity scoring is introduced.

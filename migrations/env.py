@@ -12,6 +12,7 @@ from wanted.core.config import get_settings
 from wanted.db import models  # noqa: F401
 from wanted.db.base import Base
 from wanted.domains.categories import models as category_models  # noqa: F401
+from wanted.domains.demand import models as demand_models  # noqa: F401
 from wanted.domains.hunts import models as hunt_models  # noqa: F401
 from wanted.domains.identity import models as identity_models  # noqa: F401
 from wanted.domains.matches import models as match_models  # noqa: F401

@@ -4,7 +4,7 @@ Wanted is a modular monolith with a Next.js frontend, FastAPI backend, Celery wo
 
 ## System shape
 
-- `apps/web`: Next.js app, TypeScript, Tailwind CSS, accessible UI primitives, status page, app shell, create Want flow, discovery, Want pages, Finder Hunt workspace, and Provider workspace.
+- `apps/web`: Next.js app, TypeScript, Tailwind CSS, accessible UI primitives, status page, app shell, create Want flow, discovery, Want pages, Finder Hunt workspace, Provider workspace, and Demand workspace.
 - `src/wanted/api`: FastAPI application factory, middleware, error handlers, and versioned routes.
 - `src/wanted/workers`: Celery app and safe example task.
 - `src/wanted/core`: configuration, logging, identifiers, UTC time, money, pagination, and errors.
@@ -63,6 +63,15 @@ Iteration 6 adds Provider, Offer, and early monetization architecture tables:
 - `provider_subscriptions`.
 - `lead_unlocks`.
 
+Iteration 7 adds demand aggregation tables:
+
+- `demand_clusters`.
+- `demand_cluster_members`.
+- `demand_joins`.
+- `derived_wants`.
+- `buying_groups`.
+- `buying_group_members`.
+
 No Bounty, Ledger, Reputation, or Outcome product tables are created yet. Provider subscriptions and lead unlocks are intent records only; real payment processing is not active.
 
 ## Iteration 2 endpoints
@@ -104,6 +113,12 @@ No Bounty, Ledger, Reputation, or Outcome product tables are created yet. Provid
 - `GET /api/v1/providers/{identifier}/offers`.
 - `POST /api/v1/providers/{identifier}/offers/{want_identifier}`.
 - `POST /api/v1/providers/{identifier}/lead-unlocks`.
+
+## Iteration 7 endpoints
+
+- `GET /api/v1/demand/clusters`.
+- `GET /api/v1/demand/wants/{identifier}`.
+- `POST /api/v1/demand/wants/{identifier}/join`.
 
 ## Runtime concerns
 

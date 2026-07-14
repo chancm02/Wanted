@@ -2,7 +2,7 @@
 
 Wanted is a category-agnostic, human-powered demand network and reverse marketplace. People post what they want; human Finders and Providers compete to make it happen.
 
-This repository currently includes Iterations 1-6: a production-oriented foundation, identity/category/schema foundations, the first universal Want creation flow, the invite-only-alpha discovery surface, the first human Finder/Hunt/Match workflow, and Provider Offers with early monetization architecture. It deliberately avoids real authentication, real payment processing, AI runtime behavior, and later marketplace modules.
+This repository currently includes Iterations 1-7: a production-oriented foundation, identity/category/schema foundations, the first universal Want creation flow, the invite-only-alpha discovery surface, the first human Finder/Hunt/Match workflow, Provider Offers with early monetization architecture, and demand aggregation with I Want This Too, derived Wants, and buying groups. It deliberately avoids real authentication, real payment processing, AI runtime behavior, and later marketplace modules.
 
 ## Prerequisites
 
@@ -45,6 +45,7 @@ The services are:
 - Discover Wants: http://localhost:3000/app/discover
 - Finder Hunts: http://localhost:3000/app/hunts
 - Provider workspace: http://localhost:3000/app/providers
+- Demand clusters: http://localhost:3000/app/demand
 
 ## Stop the application
 
@@ -173,3 +174,9 @@ docker compose logs -f redis
 - `GET /api/v1/providers/{identifier}/offers`
 - `POST /api/v1/providers/{identifier}/offers/{want_identifier}`
 - `POST /api/v1/providers/{identifier}/lead-unlocks`
+
+## Iteration 7 API routes
+
+- `GET /api/v1/demand/clusters`
+- `GET /api/v1/demand/wants/{identifier}`
+- `POST /api/v1/demand/wants/{identifier}/join`

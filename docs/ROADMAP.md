@@ -38,6 +38,8 @@ Status: implemented as Provider profiles, Provider opportunity APIs, distinct Of
 
 Support demand aggregation and compatible Want clusters.
 
+Status: implemented as Demand Cluster tables, I Want This Too APIs, derived Want creation, buying group membership, Want-page demand actions, and a Demand workspace.
+
 ## Iteration 8: Bounties, ledger, payouts architecture, reputation, outcomes, and leaderboards
 
 Add ledger architecture, bounty flows, contextual reputation events, outcome records, and ranking foundations.

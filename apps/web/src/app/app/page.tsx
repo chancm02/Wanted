@@ -3,6 +3,7 @@ import {
   Boxes,
   BriefcaseBusiness,
   Compass,
+  GitBranch,
   MessageSquare,
   PlusCircle,
   UserRound
@@ -14,7 +15,13 @@ type Panel = {
   title: string;
   icon: React.ReactNode;
   description: string;
-  href?: "/app/foundation" | "/app/create-want" | "/app/discover" | "/app/hunts" | "/app/providers";
+  href?:
+    | "/app/foundation"
+    | "/app/create-want"
+    | "/app/discover"
+    | "/app/hunts"
+    | "/app/providers"
+    | "/app/demand";
 };
 
 const panels: Panel[] = [
@@ -41,6 +48,12 @@ const panels: Panel[] = [
     icon: <BriefcaseBusiness aria-hidden="true" size={22} />,
     description: "Create Provider profiles, submit Offers, and request lead unlocks.",
     href: "/app/providers"
+  },
+  {
+    title: "Demand",
+    icon: <GitBranch aria-hidden="true" size={22} />,
+    description: "Track I Want This Too joins, derived Wants, and buying groups.",
+    href: "/app/demand"
   },
   {
     title: "Messages",
