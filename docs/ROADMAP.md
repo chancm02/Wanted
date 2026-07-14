@@ -44,6 +44,8 @@ Status: implemented as Demand Cluster tables, I Want This Too APIs, derived Want
 
 Add ledger architecture, bounty flows, contextual reputation events, outcome records, and ranking foundations.
 
+Status: implemented as Bounty records, ledger accounts/entries/balances, Bounty Award and Payout Intent records, contextual Reputation Events and projections, Outcome records with attribution, Finder leaderboard APIs, and a Rewards workspace.
+
 ## Iteration 9: Featured Wants, Priority Hunts, Promoted Offers, Finder Pro, referrals, and sponsored Hunts
 
 Expand monetization while preserving organic evaluation and reputation integrity.

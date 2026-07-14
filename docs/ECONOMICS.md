@@ -17,6 +17,8 @@ Wanted must monetize early without requiring AI operating costs or massive consu
 
 Iteration 6 models Provider subscription and Lead Unlock intent records so pricing, entitlements, idempotency, and payment state are audit-ready before a payment provider is integrated. These records do not claim cash collection until a real payment processor is added.
 
+Iteration 8 models Bounty funding intents, ledger accounts, double-entry ledger entries, payout intents, platform fee attribution, and Finder payable balances. These records make economics auditable without claiming that funds were charged, held, or paid by an external processor.
+
 ## Later revenue streams
 
 - Transaction fees.

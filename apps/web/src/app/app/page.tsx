@@ -6,6 +6,7 @@ import {
   GitBranch,
   MessageSquare,
   PlusCircle,
+  Trophy,
   UserRound
 } from "lucide-react";
 import Link from "next/link";
@@ -21,7 +22,8 @@ type Panel = {
     | "/app/discover"
     | "/app/hunts"
     | "/app/providers"
-    | "/app/demand";
+    | "/app/demand"
+    | "/app/rewards";
 };
 
 const panels: Panel[] = [
@@ -54,6 +56,12 @@ const panels: Panel[] = [
     icon: <GitBranch aria-hidden="true" size={22} />,
     description: "Track I Want This Too joins, derived Wants, and buying groups.",
     href: "/app/demand"
+  },
+  {
+    title: "Rewards",
+    icon: <Trophy aria-hidden="true" size={22} />,
+    description: "Create bounties, queue payouts, record outcomes, and rank Finders.",
+    href: "/app/rewards"
   },
   {
     title: "Messages",

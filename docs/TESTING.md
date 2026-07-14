@@ -24,6 +24,8 @@ Iteration 6 adds tests for deterministic Offer evaluation, Provider profile APIs
 
 Iteration 7 adds tests for deterministic demand compatibility, Demand Cluster APIs, I Want This Too APIs, Demand workspace rendering, and Want-page demand actions.
 
+Iteration 8 adds tests for deterministic bounty splits, outcome reputation scoring, Rewards dashboard APIs, Bounty creation APIs, Bounty Award and Payout Intent APIs, Outcome recording APIs, and Rewards workspace interaction.
+
 ## Frontend
 
 Frontend validation includes:
@@ -34,7 +36,7 @@ Frontend validation includes:
 - Vitest component tests.
 - Next.js production build.
 
-Current tests include smoke rendering, navigation, system status rendering, create Want form submission, discovery rendering, Want page interaction, Hunt rendering, Match submission interaction, Provider workspace interaction, Demand workspace interaction, and an accessibility smoke check.
+Current tests include smoke rendering, navigation, system status rendering, create Want form submission, discovery rendering, Want page interaction, Hunt rendering, Match submission interaction, Provider workspace interaction, Demand workspace interaction, Rewards workspace interaction, and an accessibility smoke check.
 
 ## Smoke
 

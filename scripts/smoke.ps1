@@ -29,8 +29,10 @@ function Assert-ContainerHealthy {
 Assert-HttpOk "$ApiUrl/health"
 Assert-HttpOk "$ApiUrl/ready"
 Assert-HttpOk "$ApiUrl/api/v1/status"
+Assert-HttpOk "$ApiUrl/api/v1/rewards/dashboard"
 Assert-HttpOk "$WebUrl"
 Assert-HttpOk "$WebUrl/status"
+Assert-HttpOk "$WebUrl/app/rewards"
 
 Assert-ContainerHealthy "postgres"
 Assert-ContainerHealthy "redis"

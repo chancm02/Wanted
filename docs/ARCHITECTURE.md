@@ -4,7 +4,7 @@ Wanted is a modular monolith with a Next.js frontend, FastAPI backend, Celery wo
 
 ## System shape
 
-- `apps/web`: Next.js app, TypeScript, Tailwind CSS, accessible UI primitives, status page, app shell, create Want flow, discovery, Want pages, Finder Hunt workspace, Provider workspace, and Demand workspace.
+- `apps/web`: Next.js app, TypeScript, Tailwind CSS, accessible UI primitives, status page, app shell, create Want flow, discovery, Want pages, Finder Hunt workspace, Provider workspace, Demand workspace, and Rewards workspace.
 - `src/wanted/api`: FastAPI application factory, middleware, error handlers, and versioned routes.
 - `src/wanted/workers`: Celery app and safe example task.
 - `src/wanted/core`: configuration, logging, identifiers, UTC time, money, pagination, and errors.
@@ -72,7 +72,20 @@ Iteration 7 adds demand aggregation tables:
 - `buying_groups`.
 - `buying_group_members`.
 
-No Bounty, Ledger, Reputation, or Outcome product tables are created yet. Provider subscriptions and lead unlocks are intent records only; real payment processing is not active.
+Iteration 8 adds value-flow and outcome tables:
+
+- `ledger_accounts`.
+- `ledger_entries`.
+- `ledger_balances`.
+- `bounties`.
+- `bounty_awards`.
+- `payout_intents`.
+- `reputation_events`.
+- `reputation_projections`.
+- `outcome_records`.
+- `outcome_attributions`.
+
+Provider subscriptions, lead unlocks, bounties, and payout intents are architecture records only; real payment processing is not active.
 
 ## Iteration 2 endpoints
 
@@ -119,6 +132,17 @@ No Bounty, Ledger, Reputation, or Outcome product tables are created yet. Provid
 - `GET /api/v1/demand/clusters`.
 - `GET /api/v1/demand/wants/{identifier}`.
 - `POST /api/v1/demand/wants/{identifier}/join`.
+
+## Iteration 8 endpoints
+
+- `GET /api/v1/rewards/dashboard`.
+- `GET /api/v1/rewards/wants/{identifier}/bounties`.
+- `POST /api/v1/rewards/wants/{identifier}/bounties`.
+- `POST /api/v1/rewards/bounties/{bounty_id}/awards`.
+- `POST /api/v1/rewards/wants/{identifier}/outcomes`.
+- `GET /api/v1/rewards/leaderboards/finders`.
+- `GET /api/v1/rewards/ledger/accounts`.
+- `GET /api/v1/rewards/ledger/overview`.
 
 ## Runtime concerns
 

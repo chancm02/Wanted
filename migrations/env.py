@@ -11,14 +11,18 @@ from sqlalchemy.ext.asyncio import async_engine_from_config
 from wanted.core.config import get_settings
 from wanted.db import models  # noqa: F401
 from wanted.db.base import Base
+from wanted.domains.bounties import models as bounty_models  # noqa: F401
 from wanted.domains.categories import models as category_models  # noqa: F401
 from wanted.domains.demand import models as demand_models  # noqa: F401
 from wanted.domains.hunts import models as hunt_models  # noqa: F401
 from wanted.domains.identity import models as identity_models  # noqa: F401
+from wanted.domains.ledger import models as ledger_models  # noqa: F401
 from wanted.domains.matches import models as match_models  # noqa: F401
 from wanted.domains.monetization import models as monetization_models  # noqa: F401
 from wanted.domains.offers import models as offer_models  # noqa: F401
+from wanted.domains.outcomes import models as outcome_models  # noqa: F401
 from wanted.domains.providers import models as provider_models  # noqa: F401
+from wanted.domains.reputation import models as reputation_models  # noqa: F401
 from wanted.domains.requirements import models as requirement_models  # noqa: F401
 from wanted.domains.wants import models as want_models  # noqa: F401
 
