@@ -15,7 +15,7 @@ dependencies = [
   "fastapi>=0.116,<1",
   "pydantic>=2.11,<3",
   "pydantic-settings>=2.10,<3",
-  "redis[hiredis]>=6.2,<7",
+  "redis[hiredis]>=6.2,<9",
   "SQLAlchemy[asyncio]>=2.0.40,<3",
   "uvicorn[standard]>=0.35,<1"
 ]
