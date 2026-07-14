@@ -4,7 +4,7 @@ Wanted is a modular monolith with a Next.js frontend, FastAPI backend, Celery wo
 
 ## System shape
 
-- `apps/web`: Next.js app, TypeScript, Tailwind CSS, accessible UI primitives, status page, app shell, and create Want flow.
+- `apps/web`: Next.js app, TypeScript, Tailwind CSS, accessible UI primitives, status page, app shell, create Want flow, discovery, and Want pages.
 - `src/wanted/api`: FastAPI application factory, middleware, error handlers, and versioned routes.
 - `src/wanted/workers`: Celery app and safe example task.
 - `src/wanted/core`: configuration, logging, identifiers, UTC time, money, pagination, and errors.
@@ -42,6 +42,12 @@ Iteration 3 adds the first universal demand tables:
 - `wants`.
 - `want_requirements`.
 
+Iteration 4 adds alpha interaction and activity tables:
+
+- `want_follows`.
+- `saved_wants`.
+- `want_activity_events`.
+
 No Match, Offer, Bounty, Ledger, Reputation, or Outcome product tables are created yet.
 
 ## Iteration 2 endpoints
@@ -56,6 +62,15 @@ No Match, Offer, Bounty, Ledger, Reputation, or Outcome product tables are creat
 - `POST /api/v1/wants`.
 - `GET /api/v1/wants`.
 - `GET /api/v1/wants/{identifier}`.
+
+## Iteration 4 endpoints
+
+- `GET /api/v1/wants/discovery`.
+- `GET /api/v1/wants/{identifier}/page`.
+- `POST /api/v1/wants/{identifier}/follow`.
+- `DELETE /api/v1/wants/{identifier}/follow`.
+- `POST /api/v1/wants/{identifier}/save`.
+- `DELETE /api/v1/wants/{identifier}/save`.
 
 ## Runtime concerns
 

@@ -16,6 +16,8 @@ Iteration 2 adds tests for launch role/category seed scope, identity role APIs, 
 
 Iteration 3 adds tests for Want requirement validation and the Want create/list/read API routes.
 
+Iteration 4 adds tests for discovery, Want page payloads, follow/save APIs, discovery rendering, and Want page interaction.
+
 ## Frontend
 
 Frontend validation includes:
@@ -26,7 +28,7 @@ Frontend validation includes:
 - Vitest component tests.
 - Next.js production build.
 
-Current tests include smoke rendering, navigation, system status rendering, create Want form submission, and an accessibility smoke check.
+Current tests include smoke rendering, navigation, system status rendering, create Want form submission, discovery rendering, Want page interaction, and an accessibility smoke check.
 
 ## Smoke
 

@@ -20,6 +20,8 @@ Status: implemented as universal Want tables, schema-driven requirement validati
 
 Build public/private Want pages, discovery, following, saving, and activity feeds. This is the target point for invite-only alpha.
 
+Status: implemented as public discovery, public/workspace Want pages, follow/save APIs, and Want activity events.
+
 ## Iteration 5: Finders, Hunts, Match submissions, and deterministic comparison
 
 Activate human Finder workflows, Hunt participation, Match submission, evidence, duplicate handling, and requirement evaluation.

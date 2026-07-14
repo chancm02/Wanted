@@ -7,7 +7,7 @@ const navItems = [
   { href: "/app/create-want", label: "Create", icon: PlusCircle },
   { href: "/app/foundation", label: "Foundation", icon: Boxes },
   { href: "/status", label: "Status", icon: Activity },
-  { href: "/app", label: "Discover", icon: Compass }
+  { href: "/app/discover", label: "Discover", icon: Compass }
 ];
 
 export function SiteNav() {

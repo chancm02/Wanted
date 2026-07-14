@@ -6,14 +6,15 @@ type Panel = {
   title: string;
   icon: React.ReactNode;
   description: string;
-  href?: "/app/foundation" | "/app/create-want";
+  href?: "/app/foundation" | "/app/create-want" | "/app/discover";
 };
 
 const panels: Panel[] = [
   {
     title: "Discover",
     icon: <Compass aria-hidden="true" size={22} />,
-    description: "Demand discovery starts after Wants and Hunts are introduced."
+    description: "Browse published public Wants and open demand pages.",
+    href: "/app/discover"
   },
   {
     title: "Create Want",

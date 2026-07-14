@@ -12,6 +12,11 @@ from wanted.core.errors import AppError
 from wanted.domains.requirements.models import RequirementDefinition
 from wanted.domains.wants.schemas import (
     CreateWantRequest,
+    DiscoveryWantRead,
+    WantActivityEventRead,
+    WantInteractionRead,
+    WantInteractionRequest,
+    WantPageRead,
     WantRead,
     WantRequirementRead,
     WantSummaryRead,
@@ -116,6 +121,101 @@ def test_list_and_read_want_endpoints(monkeypatch) -> None:
     assert read_response.json()["title"] == "Find Land Cruiser"
 
 
+def test_discovery_wants_endpoint(monkeypatch) -> None:
+    async def fake_discovery(
+        _session,
+        *,
+        category_slug: str | None,
+        q: str | None,
+        limit: int,
+        offset: int,
+    ) -> list[DiscoveryWantRead]:
+        assert category_slug == "vehicles"
+        assert q == "land"
+        assert limit == 3
+        assert offset == 0
+        return [
+            DiscoveryWantRead(
+                id=uuid4(),
+                category_slug="vehicles",
+                status="published",
+                visibility="public",
+                slug="find-land-cruiser",
+                title="Find Land Cruiser",
+                budget_max=Decimal("25000.00"),
+                currency="USD",
+                location_label="Chicago, IL",
+                urgency="normal",
+                created_at=datetime(2026, 7, 14, tzinfo=UTC),
+                follower_count=2,
+                save_count=1,
+                latest_activity_at=datetime(2026, 7, 14, tzinfo=UTC),
+            )
+        ]
+
+    monkeypatch.setattr("wanted.api.routes.wants.list_discovery_wants", fake_discovery)
+
+    client = TestClient(create_app())
+    response = client.get("/api/v1/wants/discovery?category_slug=vehicles&q=land&limit=3")
+
+    assert response.status_code == 200
+    assert response.json()[0]["follower_count"] == 2
+
+
+def test_want_page_endpoint(monkeypatch) -> None:
+    async def fake_page(_session, identifier: str, *, public_only: bool) -> WantPageRead:
+        assert identifier == "find-land-cruiser"
+        assert public_only is True
+        return make_want_page()
+
+    monkeypatch.setattr("wanted.api.routes.wants.get_want_page", fake_page)
+
+    client = TestClient(create_app())
+    response = client.get("/api/v1/wants/find-land-cruiser/page?public_only=true")
+
+    assert response.status_code == 200
+    assert response.json()["want"]["slug"] == "find-land-cruiser"
+    assert response.json()["activity"][0]["event_type"] == "want_published"
+
+
+def test_follow_and_save_want_endpoints(monkeypatch) -> None:
+    async def fake_follow(
+        _session,
+        identifier: str,
+        request: WantInteractionRequest,
+    ) -> WantInteractionRead:
+        assert identifier == "find-land-cruiser"
+        assert request.client_reference == "test-client"
+        return make_interaction(is_following=True, is_saved=False)
+
+    async def fake_save(
+        _session,
+        identifier: str,
+        request: WantInteractionRequest,
+    ) -> WantInteractionRead:
+        assert identifier == "find-land-cruiser"
+        assert request.client_reference == "test-client"
+        return make_interaction(is_following=True, is_saved=True)
+
+    monkeypatch.setattr("wanted.api.routes.wants.follow_want", fake_follow)
+    monkeypatch.setattr("wanted.api.routes.wants.save_want", fake_save)
+
+    client = TestClient(create_app())
+    follow_response = client.post(
+        "/api/v1/wants/find-land-cruiser/follow",
+        json={"client_reference": "test-client"},
+    )
+    save_response = client.post(
+        "/api/v1/wants/find-land-cruiser/save",
+        json={"client_reference": "test-client"},
+    )
+
+    assert follow_response.status_code == 200
+    assert follow_response.json()["is_following"] is True
+    assert save_response.status_code == 200
+    assert save_response.json()["is_saved"] is True
+
+
 def make_create_request(requirements: list[dict[str, object]]) -> CreateWantRequest:
     return CreateWantRequest(
         category_slug="vehicles",
@@ -196,4 +296,33 @@ def make_want_read(*, slug: str, title: str) -> WantRead:
                 evidence={},
             )
         ],
+    )
+
+
+def make_want_page() -> WantPageRead:
+    return WantPageRead(
+        want=make_want_read(slug="find-land-cruiser", title="Find Land Cruiser"),
+        follower_count=2,
+        save_count=1,
+        activity=[
+            WantActivityEventRead(
+                id=uuid4(),
+                event_type="want_published",
+                summary="Want published.",
+                event_data={},
+                created_at=datetime(2026, 7, 14, tzinfo=UTC),
+            )
+        ],
+        is_public_page=True,
+    )
+
+
+def make_interaction(*, is_following: bool, is_saved: bool) -> WantInteractionRead:
+    return WantInteractionRead(
+        want_id=uuid4(),
+        client_reference="test-client",
+        is_following=is_following,
+        is_saved=is_saved,
+        follower_count=2,
+        save_count=1,
     )

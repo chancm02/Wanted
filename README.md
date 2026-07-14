@@ -2,7 +2,7 @@
 
 Wanted is a category-agnostic, human-powered demand network and reverse marketplace. People post what they want; human Finders and Providers compete to make it happen.
 
-This repository currently includes Iterations 1-3: a production-oriented foundation, identity/category/schema foundations, and the first universal Want creation flow. It deliberately avoids real authentication, payments, AI runtime behavior, and later marketplace modules.
+This repository currently includes Iterations 1-4: a production-oriented foundation, identity/category/schema foundations, the first universal Want creation flow, and the invite-only-alpha discovery surface. It deliberately avoids real authentication, payments, AI runtime behavior, and later marketplace modules.
 
 ## Prerequisites
 
@@ -42,6 +42,7 @@ The services are:
 - API docs: http://localhost:8000/docs
 - Iteration 2 foundation: http://localhost:3000/app/foundation
 - Create Want: http://localhost:3000/app/create-want
+- Discover Wants: http://localhost:3000/app/discover
 
 ## Stop the application
 
@@ -143,3 +144,12 @@ docker compose logs -f redis
 - `POST /api/v1/wants`
 - `GET /api/v1/wants`
 - `GET /api/v1/wants/{identifier}`
+
+## Iteration 4 API routes
+
+- `GET /api/v1/wants/discovery`
+- `GET /api/v1/wants/{identifier}/page`
+- `POST /api/v1/wants/{identifier}/follow`
+- `DELETE /api/v1/wants/{identifier}/follow`
+- `POST /api/v1/wants/{identifier}/save`
+- `DELETE /api/v1/wants/{identifier}/save`

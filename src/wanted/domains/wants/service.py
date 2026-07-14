@@ -5,7 +5,7 @@ from decimal import Decimal, InvalidOperation
 from typing import Any
 from uuid import UUID
 
-from sqlalchemy import select
+from sqlalchemy import delete, func, literal, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from wanted.core.errors import AppError
@@ -13,9 +13,20 @@ from wanted.core.time import utc_now
 from wanted.db.transactions import transaction
 from wanted.domains.categories.models import Category
 from wanted.domains.requirements.models import RequirementDefinition, RequirementSchema
-from wanted.domains.wants.models import Want, WantRequirement
+from wanted.domains.wants.models import (
+    SavedWant,
+    Want,
+    WantActivityEvent,
+    WantFollow,
+    WantRequirement,
+)
 from wanted.domains.wants.schemas import (
     CreateWantRequest,
+    DiscoveryWantRead,
+    WantActivityEventRead,
+    WantInteractionRead,
+    WantInteractionRequest,
+    WantPageRead,
     WantRead,
     WantRequirementRead,
     WantSummaryRead,
@@ -75,6 +86,23 @@ async def create_want(session: AsyncSession, request: CreateWantRequest) -> Want
         for requirement in requirements:
             requirement.want_id = want.id
             session.add(requirement)
+        session.add(
+            WantActivityEvent(
+                want_id=want.id,
+                event_type="want_created",
+                summary="Want created.",
+                event_data={"status": request.status, "visibility": request.visibility},
+            )
+        )
+        if request.status == "published":
+            session.add(
+                WantActivityEvent(
+                    want_id=want.id,
+                    event_type="want_published",
+                    summary="Want published.",
+                    event_data={"visibility": request.visibility},
+                )
+            )
         await session.flush()
 
     return await get_want_by_id(session, want.id)
@@ -108,12 +136,233 @@ async def list_wants(
     ]
 
 
+async def list_discovery_wants(
+    session: AsyncSession,
+    *,
+    category_slug: str | None = None,
+    q: str | None = None,
+    limit: int = 25,
+    offset: int = 0,
+) -> list[DiscoveryWantRead]:
+    follower_counts = (
+        select(WantFollow.want_id, func.count(WantFollow.id).label("follower_count"))
+        .group_by(WantFollow.want_id)
+        .subquery()
+    )
+    save_counts = (
+        select(SavedWant.want_id, func.count(SavedWant.id).label("save_count"))
+        .group_by(SavedWant.want_id)
+        .subquery()
+    )
+    latest_activity = (
+        select(
+            WantActivityEvent.want_id,
+            func.max(WantActivityEvent.created_at).label("latest_activity_at"),
+        )
+        .group_by(WantActivityEvent.want_id)
+        .subquery()
+    )
+
+    stmt = (
+        select(
+            Want,
+            Category.slug,
+            func.coalesce(follower_counts.c.follower_count, literal(0)),
+            func.coalesce(save_counts.c.save_count, literal(0)),
+            latest_activity.c.latest_activity_at,
+        )
+        .join(Category, Want.category_id == Category.id)
+        .outerjoin(follower_counts, follower_counts.c.want_id == Want.id)
+        .outerjoin(save_counts, save_counts.c.want_id == Want.id)
+        .outerjoin(latest_activity, latest_activity.c.want_id == Want.id)
+        .where(Want.status == "published")
+        .where(Want.visibility == "public")
+        .order_by(Want.published_at.desc().nullslast(), Want.created_at.desc())
+        .limit(limit)
+        .offset(offset)
+    )
+
+    if category_slug:
+        stmt = stmt.where(Category.slug == category_slug)
+
+    if q and q.strip():
+        pattern = f"%{q.strip()}%"
+        stmt = stmt.where(or_(Want.title.ilike(pattern), Want.description.ilike(pattern)))
+
+    rows = await session.execute(stmt)
+    return [
+        DiscoveryWantRead(
+            id=want.id,
+            category_slug=category_slug_value,
+            status=want.status,
+            visibility=want.visibility,
+            slug=want.slug,
+            title=want.title,
+            budget_max=want.budget_max,
+            currency=want.currency,
+            location_label=want.location_label,
+            urgency=want.urgency,
+            created_at=want.created_at,
+            follower_count=int(follower_count),
+            save_count=int(save_count),
+            latest_activity_at=latest_activity_at,
+        )
+        for want, category_slug_value, follower_count, save_count, latest_activity_at in rows.all()
+    ]
+
+
+async def get_want_page(
+    session: AsyncSession,
+    identifier: str,
+    *,
+    public_only: bool = False,
+) -> WantPageRead:
+    want = await get_want_by_identifier(session, identifier)
+    if public_only and (want.status != "published" or want.visibility != "public"):
+        raise AppError("Want not found.", code="want_not_found", status_code=404)
+    return await build_want_page(session, want, is_public_page=public_only)
+
+
+async def build_want_page(
+    session: AsyncSession,
+    want: WantRead,
+    *,
+    is_public_page: bool,
+) -> WantPageRead:
+    follower_count, save_count = await get_interaction_counts(session, want.id)
+    activity = await list_want_activity(session, want.id, limit=12)
+    return WantPageRead(
+        want=want,
+        follower_count=follower_count,
+        save_count=save_count,
+        activity=activity,
+        is_public_page=is_public_page,
+    )
+
+
+async def list_want_activity(
+    session: AsyncSession,
+    want_id: UUID,
+    *,
+    limit: int = 20,
+) -> list[WantActivityEventRead]:
+    events = await session.scalars(
+        select(WantActivityEvent)
+        .where(WantActivityEvent.want_id == want_id)
+        .order_by(WantActivityEvent.created_at.desc())
+        .limit(limit)
+    )
+    return [
+        WantActivityEventRead(
+            id=event.id,
+            event_type=event.event_type,
+            summary=event.summary,
+            event_data=event.event_data,
+            created_at=event.created_at,
+        )
+        for event in events.all()
+    ]
+
+
+async def follow_want(
+    session: AsyncSession,
+    identifier: str,
+    request: WantInteractionRequest,
+) -> WantInteractionRead:
+    want = await get_discoverable_want_by_identifier(session, identifier)
+    existing = await session.scalar(
+        select(WantFollow)
+        .where(WantFollow.want_id == want.id)
+        .where(WantFollow.client_reference == request.client_reference)
+    )
+
+    if existing is None:
+        async with transaction(session):
+            session.add(WantFollow(want_id=want.id, client_reference=request.client_reference))
+            session.add(
+                WantActivityEvent(
+                    want_id=want.id,
+                    event_type="want_followed",
+                    summary="Want followed.",
+                    event_data={"client_reference": request.client_reference},
+                )
+            )
+
+    return await get_interaction_state(session, want.id, request.client_reference)
+
+
+async def unfollow_want(
+    session: AsyncSession,
+    identifier: str,
+    *,
+    client_reference: str,
+) -> WantInteractionRead:
+    want = await get_discoverable_want_by_identifier(session, identifier)
+    async with transaction(session):
+        await session.execute(
+            delete(WantFollow)
+            .where(WantFollow.want_id == want.id)
+            .where(WantFollow.client_reference == client_reference)
+        )
+    return await get_interaction_state(session, want.id, client_reference)
+
+
+async def save_want(
+    session: AsyncSession,
+    identifier: str,
+    request: WantInteractionRequest,
+) -> WantInteractionRead:
+    want = await get_discoverable_want_by_identifier(session, identifier)
+    existing = await session.scalar(
+        select(SavedWant)
+        .where(SavedWant.want_id == want.id)
+        .where(SavedWant.client_reference == request.client_reference)
+    )
+
+    if existing is None:
+        async with transaction(session):
+            session.add(SavedWant(want_id=want.id, client_reference=request.client_reference))
+            session.add(
+                WantActivityEvent(
+                    want_id=want.id,
+                    event_type="want_saved",
+                    summary="Want saved.",
+                    event_data={"client_reference": request.client_reference},
+                )
+            )
+
+    return await get_interaction_state(session, want.id, request.client_reference)
+
+
+async def unsave_want(
+    session: AsyncSession,
+    identifier: str,
+    *,
+    client_reference: str,
+) -> WantInteractionRead:
+    want = await get_discoverable_want_by_identifier(session, identifier)
+    async with transaction(session):
+        await session.execute(
+            delete(SavedWant)
+            .where(SavedWant.want_id == want.id)
+            .where(SavedWant.client_reference == client_reference)
+        )
+    return await get_interaction_state(session, want.id, client_reference)
+
+
 async def get_want_by_identifier(session: AsyncSession, identifier: str) -> WantRead:
     try:
         want_id = UUID(identifier)
     except ValueError:
         return await get_want_by_slug(session, identifier)
     return await get_want_by_id(session, want_id)
+
+
+async def get_discoverable_want_by_identifier(session: AsyncSession, identifier: str) -> WantRead:
+    want = await get_want_by_identifier(session, identifier)
+    if want.status != "published" or want.visibility != "public":
+        raise AppError("Want not found.", code="want_not_found", status_code=404)
+    return want
 
 
 async def get_want_by_id(session: AsyncSession, want_id: UUID) -> WantRead:
@@ -150,7 +399,6 @@ async def to_want_read(session: AsyncSession, want: Want, category_slug: str) ->
         .where(WantRequirement.want_id == want.id)
         .order_by(WantRequirement.field_key)
     )
-
     return WantRead(
         id=want.id,
         creator_account_id=want.creator_account_id,
@@ -183,6 +431,42 @@ async def to_want_read(session: AsyncSession, want: Want, category_slug: str) ->
             WantRequirementRead.model_validate(requirement)
             for requirement in requirement_result.all()
         ],
+    )
+
+
+async def get_interaction_counts(session: AsyncSession, want_id: UUID) -> tuple[int, int]:
+    follower_count = await session.scalar(
+        select(func.count(WantFollow.id)).where(WantFollow.want_id == want_id)
+    )
+    save_count = await session.scalar(
+        select(func.count(SavedWant.id)).where(SavedWant.want_id == want_id)
+    )
+    return int(follower_count or 0), int(save_count or 0)
+
+
+async def get_interaction_state(
+    session: AsyncSession,
+    want_id: UUID,
+    client_reference: str,
+) -> WantInteractionRead:
+    follower_count, save_count = await get_interaction_counts(session, want_id)
+    is_following = await session.scalar(
+        select(WantFollow.id)
+        .where(WantFollow.want_id == want_id)
+        .where(WantFollow.client_reference == client_reference)
+    )
+    is_saved = await session.scalar(
+        select(SavedWant.id)
+        .where(SavedWant.want_id == want_id)
+        .where(SavedWant.client_reference == client_reference)
+    )
+    return WantInteractionRead(
+        want_id=want_id,
+        client_reference=client_reference,
+        is_following=is_following is not None,
+        is_saved=is_saved is not None,
+        follower_count=follower_count,
+        save_count=save_count,
     )
 
 

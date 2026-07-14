@@ -104,3 +104,40 @@ class WantSummaryRead(BaseModel):
     location_label: str | None
     urgency: str
     created_at: datetime
+
+
+class WantActivityEventRead(BaseModel):
+    id: UUID
+    event_type: str
+    summary: str
+    event_data: dict[str, Any]
+    created_at: datetime
+
+    model_config = ConfigDict(from_attributes=True)
+
+
+class DiscoveryWantRead(WantSummaryRead):
+    follower_count: int
+    save_count: int
+    latest_activity_at: datetime | None
+
+
+class WantPageRead(BaseModel):
+    want: WantRead
+    follower_count: int
+    save_count: int
+    activity: list[WantActivityEventRead]
+    is_public_page: bool
+
+
+class WantInteractionRequest(BaseModel):
+    client_reference: str = Field(default="anonymous-local", min_length=1, max_length=120)
+
+
+class WantInteractionRead(BaseModel):
+    want_id: UUID
+    client_reference: str
+    is_following: bool
+    is_saved: bool
+    follower_count: int
+    save_count: int
