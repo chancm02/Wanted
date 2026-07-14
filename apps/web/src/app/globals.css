@@ -4,8 +4,8 @@
 
 :root {
   color-scheme: light;
-  background: #f7f5f0;
-  color: #121417;
+  background: #f4f6f2;
+  color: #111318;
 }
 
 * {
@@ -14,8 +14,11 @@
 
 body {
   margin: 0;
-  background: #f7f5f0;
-  color: #121417;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(244, 246, 242, 0.96) 42rem),
+    linear-gradient(135deg, rgba(49, 83, 199, 0.06), transparent 32rem),
+    linear-gradient(90deg, rgba(8, 118, 106, 0.05), transparent 26rem), #f4f6f2;
+  color: #111318;
   font-family:
     Inter,
     ui-sans-serif,
@@ -32,6 +35,26 @@ a {
 }
 
 :focus-visible {
-  outline: 3px solid #0f766e;
+  outline: 3px solid #08766a;
   outline-offset: 3px;
+}
+
+::selection {
+  background: #111318;
+  color: #ffffff;
+}
+
+input,
+textarea,
+select {
+  background: #ffffff;
+}
+
+.nav-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.nav-scrollbar::-webkit-scrollbar {
+  display: none;
 }
