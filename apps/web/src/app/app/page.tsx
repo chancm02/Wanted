@@ -1,4 +1,14 @@
-import { Bell, Boxes, Compass, MessageSquare, PlusCircle, UserRound } from "lucide-react";
+import {
+  Bell,
+  Boxes,
+  BriefcaseBusiness,
+  Compass,
+  GitBranch,
+  MessageSquare,
+  PlusCircle,
+  Trophy,
+  UserRound
+} from "lucide-react";
 import Link from "next/link";
 import { EmptyState } from "@/components/empty-state";
 
@@ -6,24 +16,52 @@ type Panel = {
   title: string;
   icon: React.ReactNode;
   description: string;
-  href?: "/app/foundation";
+  href?:
+    | "/app/foundation"
+    | "/app/create-want"
+    | "/app/discover"
+    | "/app/hunts"
+    | "/app/providers"
+    | "/app/demand"
+    | "/app/rewards";
 };
 
 const panels: Panel[] = [
   {
     title: "Discover",
     icon: <Compass aria-hidden="true" size={22} />,
-    description: "Demand discovery starts after Wants and Hunts are introduced."
+    description: "Browse published public Wants and open demand pages.",
+    href: "/app/discover"
   },
   {
     title: "Create Want",
     icon: <PlusCircle aria-hidden="true" size={22} />,
-    description: "The universal Want creation flow is planned for Iteration 3."
+    description: "Create a universal Want using category requirement schemas.",
+    href: "/app/create-want"
   },
   {
     title: "Hunts",
     icon: <Bell aria-hidden="true" size={22} />,
-    description: "Hunt participation and activity arrive with Finder workflows."
+    description: "Join active Hunts and submit evidence-backed Matches.",
+    href: "/app/hunts"
+  },
+  {
+    title: "Providers",
+    icon: <BriefcaseBusiness aria-hidden="true" size={22} />,
+    description: "Create Provider profiles, submit Offers, and request lead unlocks.",
+    href: "/app/providers"
+  },
+  {
+    title: "Demand",
+    icon: <GitBranch aria-hidden="true" size={22} />,
+    description: "Track I Want This Too joins, derived Wants, and buying groups.",
+    href: "/app/demand"
+  },
+  {
+    title: "Rewards",
+    icon: <Trophy aria-hidden="true" size={22} />,
+    description: "Create bounties, queue payouts, record outcomes, and rank Finders.",
+    href: "/app/rewards"
   },
   {
     title: "Messages",
@@ -57,7 +95,7 @@ export default function AppShellPage() {
           Auth deferred
         </span>
       </div>
-      <section className="grid gap-4 md:grid-cols-2 xl:grid-cols-5">
+      <section className="grid gap-4 md:grid-cols-2 xl:grid-cols-6">
         {panels.map((panel) =>
           panel.href ? (
             <Link key={panel.title} href={panel.href}>

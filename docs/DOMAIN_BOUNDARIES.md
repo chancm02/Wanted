@@ -2,7 +2,7 @@
 
 The backend uses explicit module boundaries so future iterations can add behavior incrementally without turning the codebase into one large routes folder.
 
-## Current Iteration 1 boundaries
+## Domain map
 
 - `identity`: accounts, roles, sessions, verification, and profile identity.
 - `categories`: category families, category metadata, and category governance.
@@ -28,4 +28,16 @@ The backend uses explicit module boundaries so future iterations can add behavio
 - `admin`: operational controls and internal tools.
 - `future_agents`: architectural placeholder for later AI Agent participation.
 
-Iteration 2 activates the identity, categories, and requirements boundaries with database-backed foundations only. It does not implement real authentication, Want creation, matching, offers, payments, moderation workflows, or AI runtime behavior.
+Iteration 2 activates the identity, categories, and requirements boundaries with database-backed foundations only.
+
+Iteration 3 activates the Wants boundary with universal Want records, schema-driven Want requirements, draft/publish states, and create/list/read APIs. It still does not implement real authentication, matching, offers, payments, moderation workflows, or AI runtime behavior.
+
+Iteration 4 expands the Wants boundary into the alpha demand surface: public discovery, public and workspace Want pages, follow/save interactions, and Want activity events. Follow/save records use a client reference until real account sessions are introduced.
+
+Iteration 5 activates the Hunts and Matches boundaries with public Hunt pages, Finder participation, evidence-backed Match submissions, duplicate keys, and deterministic requirement evaluation rows. Finder identity still uses client references until real sessions exist.
+
+Iteration 6 activates the Providers, Offers, and Monetization boundaries with Provider profiles, distinct Offer submissions, deterministic Offer requirement evaluations, Provider subscription intent records, and Lead Unlock intent records. Provider identity still uses client references until real sessions exist, and monetization records do not process real payments.
+
+Iteration 7 activates the Demand boundary with Demand Clusters, I Want This Too joins, derived Want records, and buying group membership. Demand joins still use client references until real sessions exist, and cluster compatibility is deterministic and conservative until richer similarity scoring is introduced.
+
+Iteration 8 activates the Bounties, Ledger, Reputation, and Outcomes boundaries with Bounty funding intents, Bounty Awards, Payout Intents, append-only ledger entries, contextual Reputation Events, projected Finder leaderboards, Outcome records, and Outcome attribution. Participant identity still uses client references until real sessions exist, and money movement records remain architectural until a real payment processor is integrated.
