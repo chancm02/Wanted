@@ -12,6 +12,7 @@ from wanted.core.errors import AppError
 from wanted.core.time import utc_now
 from wanted.db.transactions import transaction
 from wanted.domains.categories.models import Category
+from wanted.domains.hunts.models import Hunt
 from wanted.domains.requirements.models import RequirementDefinition, RequirementSchema
 from wanted.domains.wants.models import (
     SavedWant,
@@ -95,6 +96,22 @@ async def create_want(session: AsyncSession, request: CreateWantRequest) -> Want
             )
         )
         if request.status == "published":
+            session.add(
+                Hunt(
+                    want_id=want.id,
+                    visibility=request.visibility,
+                    deadline=request.deadline,
+                    coverage_summary={"source": "want_created"},
+                )
+            )
+            session.add(
+                WantActivityEvent(
+                    want_id=want.id,
+                    event_type="hunt_started",
+                    summary="Hunt started.",
+                    event_data={"visibility": request.visibility},
+                )
+            )
             session.add(
                 WantActivityEvent(
                     want_id=want.id,

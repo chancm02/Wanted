@@ -4,7 +4,7 @@ Wanted is a modular monolith with a Next.js frontend, FastAPI backend, Celery wo
 
 ## System shape
 
-- `apps/web`: Next.js app, TypeScript, Tailwind CSS, accessible UI primitives, status page, app shell, create Want flow, discovery, and Want pages.
+- `apps/web`: Next.js app, TypeScript, Tailwind CSS, accessible UI primitives, status page, app shell, create Want flow, discovery, Want pages, and Finder Hunt workspace.
 - `src/wanted/api`: FastAPI application factory, middleware, error handlers, and versioned routes.
 - `src/wanted/workers`: Celery app and safe example task.
 - `src/wanted/core`: configuration, logging, identifiers, UTC time, money, pagination, and errors.
@@ -48,7 +48,14 @@ Iteration 4 adds alpha interaction and activity tables:
 - `saved_wants`.
 - `want_activity_events`.
 
-No Match, Offer, Bounty, Ledger, Reputation, or Outcome product tables are created yet.
+Iteration 5 adds Finder workflow and deterministic comparison tables:
+
+- `hunts`.
+- `hunt_participants`.
+- `match_submissions`.
+- `match_requirement_evaluations`.
+
+No Offer, Bounty, Ledger, Reputation, or Outcome product tables are created yet.
 
 ## Iteration 2 endpoints
 
@@ -71,6 +78,13 @@ No Match, Offer, Bounty, Ledger, Reputation, or Outcome product tables are creat
 - `DELETE /api/v1/wants/{identifier}/follow`.
 - `POST /api/v1/wants/{identifier}/save`.
 - `DELETE /api/v1/wants/{identifier}/save`.
+
+## Iteration 5 endpoints
+
+- `GET /api/v1/hunts`.
+- `GET /api/v1/hunts/{identifier}`.
+- `POST /api/v1/hunts/{identifier}/join`.
+- `POST /api/v1/hunts/{identifier}/matches`.
 
 ## Runtime concerns
 

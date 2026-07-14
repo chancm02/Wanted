@@ -26,6 +26,8 @@ Status: implemented as public discovery, public/workspace Want pages, follow/sav
 
 Activate human Finder workflows, Hunt participation, Match submission, evidence, duplicate handling, and requirement evaluation.
 
+Status: implemented as Hunt tables, Finder participation, Match submission APIs, duplicate detection keys, deterministic requirement evaluations, and a Finder Hunt workspace.
+
 ## Iteration 6: Providers, Offers, subscriptions, lead unlock architecture, and early monetization
 
 Introduce Provider profiles, Offers, paid access concepts, and first revenue experiments.

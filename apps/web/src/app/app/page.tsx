@@ -6,7 +6,7 @@ type Panel = {
   title: string;
   icon: React.ReactNode;
   description: string;
-  href?: "/app/foundation" | "/app/create-want" | "/app/discover";
+  href?: "/app/foundation" | "/app/create-want" | "/app/discover" | "/app/hunts";
 };
 
 const panels: Panel[] = [
@@ -25,7 +25,8 @@ const panels: Panel[] = [
   {
     title: "Hunts",
     icon: <Bell aria-hidden="true" size={22} />,
-    description: "Hunt participation and activity arrive with Finder workflows."
+    description: "Join active Hunts and submit evidence-backed Matches.",
+    href: "/app/hunts"
   },
   {
     title: "Messages",

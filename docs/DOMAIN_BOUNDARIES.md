@@ -33,3 +33,5 @@ Iteration 2 activates the identity, categories, and requirements boundaries with
 Iteration 3 activates the Wants boundary with universal Want records, schema-driven Want requirements, draft/publish states, and create/list/read APIs. It still does not implement real authentication, matching, offers, payments, moderation workflows, or AI runtime behavior.
 
 Iteration 4 expands the Wants boundary into the alpha demand surface: public discovery, public and workspace Want pages, follow/save interactions, and Want activity events. Follow/save records use a client reference until real account sessions are introduced.
+
+Iteration 5 activates the Hunts and Matches boundaries with public Hunt pages, Finder participation, evidence-backed Match submissions, duplicate keys, and deterministic requirement evaluation rows. Finder identity still uses client references until real sessions exist.
