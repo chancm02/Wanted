@@ -21,6 +21,8 @@ Iteration 8 models Bounty funding intents, ledger accounts, double-entry ledger 
 
 Iteration 9 models Featured Want, Priority Hunt, Promoted Offer, Finder Pro, Referral, and Sponsored Hunt intent records. Each paid surface stores disclosure and integrity-policy metadata so monetization can be tested without overriding organic comparison, fit scores, reputation, or seeker choice.
 
+Iteration 10 adds Economics Snapshot records and an Operations dashboard that combines revenue intent, bounty fee intent, monthly recurring revenue, variable costs, fixed costs, gross profit, gross margin, and operating coverage against the 125% target. These are operating metrics and intent records, not claims of settled cash.
+
 ## Later revenue streams
 
 - Transaction fees.

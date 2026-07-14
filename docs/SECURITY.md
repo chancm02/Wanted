@@ -12,6 +12,7 @@ Iteration 1 establishes security defaults and documentation. It does not claim a
 - CORS and trusted hosts are environment-configured.
 - Centralized exception handling prevents accidental stack traces in API responses.
 - Audit and outbox foundation tables preserve future auditability.
+- Iteration 10 adds durable moderation reports, moderation actions, trust disputes, verification checks, and admin action records for operational auditability.
 
 ## Future controls
 
@@ -23,7 +24,7 @@ Iteration 1 establishes security defaults and documentation. It does not claim a
 - Data export and account deletion flows.
 - Backup and restore testing.
 - Dependency scanning policy and vulnerability triage.
-- Moderation, reports, appeals, and dispute workflows.
+- Session-backed permissions, object-level authorization, appeals, and external trust/compliance integrations.
 
 ## Secrets
 

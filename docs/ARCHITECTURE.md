@@ -4,7 +4,7 @@ Wanted is a modular monolith with a Next.js frontend, FastAPI backend, Celery wo
 
 ## System shape
 
-- `apps/web`: Next.js app, TypeScript, Tailwind CSS, accessible UI primitives, status page, app shell, create Want flow, discovery, Want pages, Finder Hunt workspace, Provider workspace, Demand workspace, Rewards workspace, and Growth monetization workspace.
+- `apps/web`: Next.js app, TypeScript, Tailwind CSS, accessible UI primitives, status page, app shell, create Want flow, discovery, Want pages, Finder Hunt workspace, Provider workspace, Demand workspace, Rewards workspace, Growth monetization workspace, and Operations workspace.
 - `src/wanted/api`: FastAPI application factory, middleware, error handlers, and versioned routes.
 - `src/wanted/workers`: Celery app and safe example task.
 - `src/wanted/core`: configuration, logging, identifiers, UTC time, money, pagination, and errors.
@@ -99,6 +99,21 @@ Iteration 9 adds monetization growth tables:
 
 Paid placement records store disclosure labels and integrity policies; they do not mutate Match/Offer fit scores or Reputation projections.
 
+Iteration 10 adds operations and trust tables:
+
+- `conversations`.
+- `conversation_messages`.
+- `notifications`.
+- `notification_preferences`.
+- `moderation_reports`.
+- `moderation_actions`.
+- `trust_disputes`.
+- `verification_checks`.
+- `admin_actions`.
+- `economics_snapshots`.
+
+Operations records use client references until real authentication lands. Messaging and notification records are internal/in-app only; SMS and external email delivery are not active. Economics snapshots preserve the 125% operating coverage target without claiming collected cash.
+
 ## Iteration 2 endpoints
 
 - `GET /api/v1/identity/roles`.
@@ -167,6 +182,23 @@ Paid placement records store disclosure labels and integrity policies; they do n
 - `POST /api/v1/monetization/referrals/codes`.
 - `POST /api/v1/monetization/referrals/attributions`.
 - `POST /api/v1/monetization/wants/{identifier}/sponsored-hunt`.
+
+## Iteration 10 endpoints
+
+- `GET /api/v1/operations/dashboard`.
+- `POST /api/v1/operations/conversations`.
+- `POST /api/v1/operations/conversations/{conversation_id}/messages`.
+- `POST /api/v1/operations/notifications`.
+- `POST /api/v1/operations/notifications/{notification_id}/read`.
+- `PUT /api/v1/operations/notifications/preferences`.
+- `POST /api/v1/operations/moderation/reports`.
+- `POST /api/v1/operations/moderation/actions`.
+- `POST /api/v1/operations/disputes`.
+- `POST /api/v1/operations/disputes/{dispute_id}/resolve`.
+- `POST /api/v1/operations/verification/checks`.
+- `POST /api/v1/operations/verification/checks/{check_id}/review`.
+- `POST /api/v1/operations/admin/actions`.
+- `POST /api/v1/operations/economics/snapshots`.
 
 ## Runtime concerns
 

@@ -2,7 +2,7 @@
 
 Wanted is a category-agnostic, human-powered demand network and reverse marketplace. People post what they want; human Finders and Providers compete to make it happen.
 
-This repository currently includes Iterations 1-9: a production-oriented foundation, identity/category/schema foundations, the first universal Want creation flow, the invite-only-alpha discovery surface, the first human Finder/Hunt/Match workflow, Provider Offers with early monetization architecture, demand aggregation with I Want This Too, derived Wants, and buying groups, bounty/ledger/reputation/outcome foundations, plus featured Wants, priority/sponsored Hunts, promoted Offers, Finder Pro, and referrals. It deliberately avoids real authentication, real payment processing, AI runtime behavior, and later operational marketplace modules.
+This repository currently includes Iterations 1-10: a production-oriented foundation, identity/category/schema foundations, the first universal Want creation flow, the invite-only-alpha discovery surface, the first human Finder/Hunt/Match workflow, Provider Offers with early monetization architecture, demand aggregation with I Want This Too, derived Wants, and buying groups, bounty/ledger/reputation/outcome foundations, featured Wants, priority/sponsored Hunts, promoted Offers, Finder Pro, referrals, and the first operations layer for messaging, notifications, moderation, disputes, verification, admin actions, and economics dashboards. It deliberately avoids real authentication, real payment processing, AI runtime behavior, SMS, and external messaging/email providers.
 
 ## Prerequisites
 
@@ -48,6 +48,7 @@ The services are:
 - Demand clusters: http://localhost:3000/app/demand
 - Rewards workspace: http://localhost:3000/app/rewards
 - Growth monetization: http://localhost:3000/app/monetization
+- Operations workspace: http://localhost:3000/app/operations
 
 ## Stop the application
 
@@ -205,3 +206,20 @@ docker compose logs -f redis
 - `POST /api/v1/monetization/referrals/codes`
 - `POST /api/v1/monetization/referrals/attributions`
 - `POST /api/v1/monetization/wants/{identifier}/sponsored-hunt`
+
+## Iteration 10 API routes
+
+- `GET /api/v1/operations/dashboard`
+- `POST /api/v1/operations/conversations`
+- `POST /api/v1/operations/conversations/{conversation_id}/messages`
+- `POST /api/v1/operations/notifications`
+- `POST /api/v1/operations/notifications/{notification_id}/read`
+- `PUT /api/v1/operations/notifications/preferences`
+- `POST /api/v1/operations/moderation/reports`
+- `POST /api/v1/operations/moderation/actions`
+- `POST /api/v1/operations/disputes`
+- `POST /api/v1/operations/disputes/{dispute_id}/resolve`
+- `POST /api/v1/operations/verification/checks`
+- `POST /api/v1/operations/verification/checks/{check_id}/review`
+- `POST /api/v1/operations/admin/actions`
+- `POST /api/v1/operations/economics/snapshots`

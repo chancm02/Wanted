@@ -56,6 +56,8 @@ Status: implemented as paid-placement intent records for Featured Wants, Priorit
 
 Build operational systems required for a real marketplace.
 
+Status: implemented as conversation and message records, in-app Notification records and preferences, moderation reports/actions, trust disputes, verification checks, admin action audit records, economics snapshots, operating coverage calculations, operations APIs, and an Operations workspace.
+
 ## Iteration 11: Production hardening and controlled public beta
 
 Security review, performance, backups, restore testing, observability, analytics, accessibility, SEO, and beta operations.

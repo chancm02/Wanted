@@ -7,6 +7,7 @@ import {
   Megaphone,
   MessageSquare,
   PlusCircle,
+  ShieldCheck,
   Trophy,
   UserRound
 } from "lucide-react";
@@ -25,7 +26,8 @@ type Panel = {
     | "/app/providers"
     | "/app/demand"
     | "/app/rewards"
-    | "/app/monetization";
+    | "/app/monetization"
+    | "/app/operations";
 };
 
 const panels: Panel[] = [
@@ -70,6 +72,12 @@ const panels: Panel[] = [
     icon: <Megaphone aria-hidden="true" size={22} />,
     description: "Manage featured Wants, promotions, Finder Pro, referrals, and sponsorships.",
     href: "/app/monetization"
+  },
+  {
+    title: "Operations",
+    icon: <ShieldCheck aria-hidden="true" size={22} />,
+    description: "Operate messaging, notifications, moderation, verification, and economics.",
+    href: "/app/operations"
   },
   {
     title: "Messages",

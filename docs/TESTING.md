@@ -28,6 +28,8 @@ Iteration 8 adds tests for deterministic bounty splits, outcome reputation scori
 
 Iteration 9 adds tests for paid-placement pricing, integrity policy invariants, Monetization dashboard APIs, Featured Want APIs, Priority Hunt APIs, Promoted Offer APIs, Finder Pro APIs, Referral APIs, Sponsored Hunt APIs, and Growth workspace interaction.
 
+Iteration 10 adds tests for deterministic operating coverage math, Operations dashboard APIs, conversation/message APIs, Notification and preference APIs, moderation report/action APIs, dispute APIs, verification APIs, Admin Action APIs, Economics Snapshot APIs, and Operations workspace interaction.
+
 ## Frontend
 
 Frontend validation includes:
@@ -38,7 +40,7 @@ Frontend validation includes:
 - Vitest component tests.
 - Next.js production build.
 
-Current tests include smoke rendering, navigation, system status rendering, create Want form submission, discovery rendering, Want page interaction, Hunt rendering, Match submission interaction, Provider workspace interaction, Demand workspace interaction, Rewards workspace interaction, Growth monetization workspace interaction, and an accessibility smoke check.
+Current tests include smoke rendering, navigation, system status rendering, create Want form submission, discovery rendering, Want page interaction, Hunt rendering, Match submission interaction, Provider workspace interaction, Demand workspace interaction, Rewards workspace interaction, Growth monetization workspace interaction, Operations workspace interaction, and an accessibility smoke check.
 
 ## Smoke
 
